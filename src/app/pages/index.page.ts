@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
+import { InfiniteSvgCanvasComponent } from '../components/infinite-svg-canvas.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  template: `
-    hello world
-  `,
+  imports: [InfiniteSvgCanvasComponent],
+  template: `<app-infinite-svg-canvas></app-infinite-svg-canvas>`,
   styles: [
     `
 
