@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InfiniteSvgCanvasComponent } from './infinite-svg-canvas.component';
 import { Drawing } from '../models/drawing.model';
@@ -240,7 +240,7 @@ import { Drawing } from '../models/drawing.model';
     `,
   ],
 })
-export class DrawingCarouselComponent {
+export class DrawingCarouselComponent implements OnChanges{
   @Input()
   drawings: Drawing[] = [];
 
@@ -279,6 +279,12 @@ export class DrawingCarouselComponent {
   }
 
   constructor() {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['index']) {
+      this.indexChange.emit(this.index);
+    }
+  }
 
   navigateToSlide(index: number) {
     if (index >= 0 && index < this.drawings.length) {

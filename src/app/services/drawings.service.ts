@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { Drawing } from '../models/drawing.model';
+import { UuidService } from './uuid.service';
 
 @Injectable({providedIn: 'root'})
 export class DrawingsService {
-	constructor() { }
+	constructor(private uuidService: UuidService) { }
 
 	getDrawings$(): Observable<Drawing[]> {
 		return of([
@@ -18,6 +19,13 @@ export class DrawingsService {
 				title: 'test2',
 				paths: []}
 		]);
+	}
+
+	createDrawing(): Drawing {
+		return {
+			id: this.uuidService.createUuid(),
+			paths: []
+		}
 	}
 	
 }
