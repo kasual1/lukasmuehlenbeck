@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule, RouterOutlet } from '@angular/router';
 import { InfiniteSvgCanvasComponent } from './infinite-svg-canvas.component';
@@ -30,6 +30,10 @@ import { DrawingsService } from '../services/drawings.service';
 	styles: ``
 })
 export class MainComponent implements OnInit, OnDestroy {
+
+	@ViewChild(DrawingCarouselComponent)
+	carousel!: DrawingCarouselComponent;
+
 	isDestroyed$ = new Subject<boolean>();
 
 	drawings: Drawing[] = [];
@@ -43,14 +47,20 @@ export class MainComponent implements OnInit, OnDestroy {
 	) { }
 
 	ngOnInit(): void {
-
 		this.drawingsService.getDrawings$()
 			.pipe(
 				takeUntil(this.isDestroyed$)
 			)
 			.subscribe((drawings) => {
 				this.drawings = drawings;
-				this.index = this.getDrawingIndex(this.route.snapshot.params['id']);
+			});
+
+		this.route.params
+			.pipe(
+				takeUntil(this.isDestroyed$)
+			)
+			.subscribe(params => {
+				this.index = this.getDrawingIndex(params['id']) || 0;
 			});
 	}
 
@@ -59,8 +69,7 @@ export class MainComponent implements OnInit, OnDestroy {
 	}
 
 	onDrawingChange(drawing: Drawing): void {
-		const index = this.drawings.findIndex(d => d.id === drawing.id);
-		this.drawings[index] = drawing;
+		// TODO: Save drawing
 	}
 
 	onIndexChange(index: number): void {
@@ -75,13 +84,9 @@ export class MainComponent implements OnInit, OnDestroy {
 
 	onRemove(drawing: Drawing): void {
 		const index = this.drawings.findIndex(d => d.id === drawing.id);
+		const newIndex = index > 0 ? index - 1 : 0;
 		this.drawings = this.drawings.filter(d => d.id !== drawing.id);
-
-		if (this.drawings.length === 0) {
-			this.onAdd();
-		} else {
-			this.router.navigate([this.drawings[index - 1].id]);
-		}
+		this.router.navigate([this.drawings[newIndex].id]);
 	}
 
 	private getDrawingIndex(id: string): number {
