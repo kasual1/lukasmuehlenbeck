@@ -155,6 +155,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   currentTouchEvents: TouchEvent[] = [];
 
+  currentTouchEventLength: number = 0;
+
   initialTouchDistance: number | null = null;
 
   rerender: boolean = false;
@@ -366,10 +368,11 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchStart(event: TouchEvent) {
     event.preventDefault();
 
-    console.log(event.touches.length);
+    console.log();
     this.currentTouchEvents.push(event);
+    this.currentTouchEventLength = event.touches.length;
 
-    if (this.currentTouchEvents.length === 1) {
+    if (this.currentTouchEventLength === 1) {
 
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
@@ -383,7 +386,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       });
     }
 
-    if (this.currentTouchEvents.length === 2) {
+    if (this.currentTouchEventLength === 2) {
 
       this.currentPathPoints = [];
       this.currentPath = undefined;
@@ -402,7 +405,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchMove(event: TouchEvent) {
     event.preventDefault();
 
-    if (this.currentTouchEvents.length === 1) {
+    if (this.currentTouchEventLength === 1) {
 
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
@@ -416,7 +419,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       this.rerender = true;
     }
 
-    if (this.currentTouchEvents.length === 2) {
+    if (this.currentTouchEventLength === 2) {
 
       const currentTouchDistance = Math.sqrt(
         Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
@@ -457,6 +460,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     event.preventDefault();
 
     this.currentTouchEvents = [];
+    this.currentTouchEventLength = 0;
 
     this.isDragging = false;
     this.rerender = true;
