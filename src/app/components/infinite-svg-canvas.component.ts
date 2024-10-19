@@ -366,23 +366,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchStart(event: TouchEvent) {
     event.preventDefault();
 
+    console.log(event.touches.length);
     this.currentTouchEvents.push(event);
-
-    if (this.currentTouchEvents.length === 2) {
-
-      this.currentPathPoints = [];
-      this.currentPath = undefined;
-
-      this.initialTouchDistance = Math.sqrt(
-        Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
-      );
-
-      this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
-      this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
-
-      console.log('touchstart 2');
-    }
 
     if (this.currentTouchEvents.length === 1) {
 
@@ -396,11 +381,21 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
         translateY: -this.translateY,
         scale: this.scale,
       });
-
-      console.log('touchstart 1');
     }
 
-   
+    if (this.currentTouchEvents.length === 2) {
+
+      this.currentPathPoints = [];
+      this.currentPath = undefined;
+
+      this.initialTouchDistance = Math.sqrt(
+        Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
+        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+      );
+
+      this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+      this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+    }
 
   }
 
@@ -419,9 +414,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
         scale: this.scale,
       });
       this.rerender = true;
-
-      console.log('touchmove 1');
-
     }
 
     if (this.currentTouchEvents.length === 2) {
@@ -458,8 +450,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
 
       this.rerender = true;
-
-      console.log('touchmove 2');
     }
   }
 
@@ -482,9 +472,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     this.rerender = true;
     this.drawingChange.emit(this.drawing);
-
-    console.log('touchend 1 & 2');
-
   }
 
   private startAnimationLoop() {
