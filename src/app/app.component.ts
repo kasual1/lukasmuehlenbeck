@@ -7,7 +7,9 @@ import { RouterModule } from '@angular/router';
   imports: [
     RouterModule,
   ],
-  template: `<router-outlet></router-outlet>`,
+  template: `
+  <div id="log"></div>
+  <router-outlet></router-outlet>`,
   styles: ``
 })
 export class AppComponent implements AfterViewInit {
