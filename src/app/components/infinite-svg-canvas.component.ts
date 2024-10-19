@@ -466,14 +466,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     this.currentTouchEvents = [];
 
-    if (this.isDragging) {
       this.isDragging = false;
       this.rerender = true;
 
-      console.log('touchend 2');
-    }
-
-    if (this.isDrawing) {
       this.isDrawing = false;
 
       if (this.currentPath) {
@@ -486,8 +481,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       this.rerender = true;
       this.drawingChange.emit(this.drawing);
 
-      console.log('touchend 1');
-    }
+      console.log('touchend 1 & 2');
+
   }
 
   private startAnimationLoop() {
