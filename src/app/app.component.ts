@@ -11,5 +11,6 @@ import { RouterModule } from '@angular/router';
   styles: ``
 })
 export default class AppComponent {
+  // test
 
 }
