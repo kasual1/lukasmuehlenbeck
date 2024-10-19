@@ -368,39 +368,40 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     this.currentTouchEvents.push(event);
 
-    if (this.currentTouchEvents.length === 1) {
+    setTimeout(() => {
       
-      const x = Math.round(event.touches[0].clientX);
-      const y = Math.round(event.touches[0].clientY);
+      if (this.currentTouchEvents.length === 1) {
 
-      this.currentPathPoints.push([x, y]);
-      this.currentPath = new Path({
-        points: this.currentPathPoints,
-        translateX: -this.translateX,
-        translateY: -this.translateY,
-        scale: this.scale,
-      });
+        const x = Math.round(event.touches[0].clientX);
+        const y = Math.round(event.touches[0].clientY);
 
-       console.log('touchstart 1');
+        this.currentPathPoints.push([x, y]);
+        this.currentPath = new Path({
+          points: this.currentPathPoints,
+          translateX: -this.translateX,
+          translateY: -this.translateY,
+          scale: this.scale,
+        });
 
-    }
+        console.log('touchstart 1');
+      }
 
-    if (this.currentTouchEvents.length === 2) {
+      if (this.currentTouchEvents.length === 2) {
 
-      this.currentPathPoints = [];
-      this.currentPath = undefined;
+        this.currentPathPoints = [];
+        this.currentPath = undefined;
 
-      this.initialTouchDistance = Math.sqrt(
-        Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
-      );
+        this.initialTouchDistance = Math.sqrt(
+          Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
+          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+        );
 
-      this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
-      this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+        this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+        this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
 
-      console.log('touchstart 2');
-
-    }
+        console.log('touchstart 2');
+      }
+    }, 50);
 
   }
 
@@ -422,44 +423,44 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
       console.log('touchmove 1');
 
-    } 
-    
-    if(this.currentTouchEvents.length === 2) { 
-      
-        const currentTouchDistance = Math.sqrt(
-          Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
-        );
+    }
 
-        const midpointX =
-          (event.touches[0].clientX + event.touches[1].clientX) / 2;
-        const midpointY =
-          (event.touches[0].clientY + event.touches[1].clientY) / 2;
+    if (this.currentTouchEvents.length === 2) {
 
-        const scaleRatio = currentTouchDistance / this.initialTouchDistance!;
-        const newScale = this.scale * scaleRatio;
+      const currentTouchDistance = Math.sqrt(
+        Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
+        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+      );
 
-        if (newScale > this.scaleMax || newScale < this.scaleMin) {
-          return;
-        }
+      const midpointX =
+        (event.touches[0].clientX + event.touches[1].clientX) / 2;
+      const midpointY =
+        (event.touches[0].clientY + event.touches[1].clientY) / 2;
 
-        const translateXAdjustment =
-          (midpointX - this.translateX) * (scaleRatio - 1);
-        const translateYAdjustment =
-          (midpointY - this.translateY) * (scaleRatio - 1);
+      const scaleRatio = currentTouchDistance / this.initialTouchDistance!;
+      const newScale = this.scale * scaleRatio;
 
-        this.translateX += midpointX - this.startX - translateXAdjustment;
-        this.translateY += midpointY - this.startY - translateYAdjustment;
+      if (newScale > this.scaleMax || newScale < this.scaleMin) {
+        return;
+      }
 
-        this.scale = newScale;
-        this.initialTouchDistance = currentTouchDistance;
-        this.startX = midpointX;
-        this.startY = midpointY;
+      const translateXAdjustment =
+        (midpointX - this.translateX) * (scaleRatio - 1);
+      const translateYAdjustment =
+        (midpointY - this.translateY) * (scaleRatio - 1);
+
+      this.translateX += midpointX - this.startX - translateXAdjustment;
+      this.translateY += midpointY - this.startY - translateYAdjustment;
+
+      this.scale = newScale;
+      this.initialTouchDistance = currentTouchDistance;
+      this.startX = midpointX;
+      this.startY = midpointY;
 
 
-        this.rerender = true;
+      this.rerender = true;
 
-        console.log('touchmove 2');
+      console.log('touchmove 2');
     }
   }
 
@@ -468,22 +469,22 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     this.currentTouchEvents = [];
 
-      this.isDragging = false;
-      this.rerender = true;
+    this.isDragging = false;
+    this.rerender = true;
 
-      this.isDrawing = false;
+    this.isDrawing = false;
 
-      if (this.currentPath) {
-        this.drawing.paths.push(this.currentPath);
-      }
+    if (this.currentPath) {
+      this.drawing.paths.push(this.currentPath);
+    }
 
-      this.currentPath = undefined;
-      this.currentPathPoints = [];
+    this.currentPath = undefined;
+    this.currentPathPoints = [];
 
-      this.rerender = true;
-      this.drawingChange.emit(this.drawing);
+    this.rerender = true;
+    this.drawingChange.emit(this.drawing);
 
-      console.log('touchend 1 & 2');
+    console.log('touchend 1 & 2');
 
   }
 
