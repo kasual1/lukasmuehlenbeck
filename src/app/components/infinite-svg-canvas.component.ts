@@ -370,6 +370,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     if (this.currentTouchEvents.length === 1) {
       this.isDrawing = true;
+      this.isDragging = false;
+      
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
 
