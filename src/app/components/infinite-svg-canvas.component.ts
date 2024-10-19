@@ -409,7 +409,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchMove(event: TouchEvent) {
     event.preventDefault();
 
-    if (this.isDrawing && event.touches.length === 1) {
+    if (event.touches.length === 1) {
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
       this.currentPathPoints.push([x, y]);
@@ -423,7 +423,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
       console.log('touchmove 1');
 
-    } else if (this.isDragging && event.touches.length === 2) {
+    } 
+    
+    if(event.touches.length === 2) {
         const currentTouchDistance = Math.sqrt(
           Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
           Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
