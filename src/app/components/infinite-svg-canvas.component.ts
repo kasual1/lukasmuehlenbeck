@@ -425,7 +425,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     } 
     
-    if(this.isDragging){ {
+    if(this.isDragging){ 
         const currentTouchDistance = Math.sqrt(
           Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
           Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
