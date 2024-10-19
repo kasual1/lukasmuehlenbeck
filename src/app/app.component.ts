@@ -10,7 +10,7 @@ import { RouterModule } from '@angular/router';
   template: `<router-outlet></router-outlet>`,
   styles: ``
 })
-export default class AppComponent implements AfterViewInit {
+export class AppComponent implements AfterViewInit {
   // test
 
   ngAfterViewInit(): void {
