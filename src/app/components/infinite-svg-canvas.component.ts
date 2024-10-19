@@ -380,6 +380,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
         translateY: -this.translateY,
         scale: this.scale,
       });
+
+       console.log('touchstart 1');
+
     }
 
     if (this.currentTouchEvents.length === 2) {
@@ -396,7 +399,11 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
       this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
       this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+
+      console.log('touchstart 2');
+
     }
+
   }
 
   onTouchMove(event: TouchEvent) {
@@ -413,6 +420,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
         scale: this.scale,
       });
       this.rerender = true;
+
+      console.log('touchmove 1');
+
     } else if (this.isDragging && event.touches.length === 2) {
         const currentTouchDistance = Math.sqrt(
           Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
@@ -446,6 +456,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
 
         this.rerender = true;
+
+        console.log('touchmove 2');
     }
   }
 
@@ -457,6 +469,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     if (this.isDragging) {
       this.isDragging = false;
       this.rerender = true;
+
+      console.log('touchend 2');
     }
 
     if (this.isDrawing) {
@@ -471,6 +485,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
       this.rerender = true;
       this.drawingChange.emit(this.drawing);
+
+      console.log('touchend 1');
     }
   }
 
