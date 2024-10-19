@@ -153,8 +153,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   currentPath?: Path;
 
-  currentTouchEvents: TouchEvent[] = [];
-
   currentTouchEventLength: number = 0;
 
   initialTouchDistance: number | null = null;
@@ -368,8 +366,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchStart(event: TouchEvent) {
     event.preventDefault();
 
-    console.log();
-    this.currentTouchEvents.push(event);
     this.currentTouchEventLength = event.touches.length;
 
     if (this.currentTouchEventLength === 1) {
@@ -459,13 +455,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   onTouchEnd(event: TouchEvent) {
     event.preventDefault();
 
-    this.currentTouchEvents = [];
     this.currentTouchEventLength = 0;
 
-    this.isDragging = false;
     this.rerender = true;
-
-    this.isDrawing = false;
 
     if (this.currentPath) {
       this.drawing.paths.push(this.currentPath);
