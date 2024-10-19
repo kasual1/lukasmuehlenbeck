@@ -368,40 +368,39 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
     this.currentTouchEvents.push(event);
 
-    setTimeout(() => {
-      
-      if (this.currentTouchEvents.length === 1) {
+    if (this.currentTouchEvents.length === 2) {
 
-        const x = Math.round(event.touches[0].clientX);
-        const y = Math.round(event.touches[0].clientY);
+      this.currentPathPoints = [];
+      this.currentPath = undefined;
 
-        this.currentPathPoints.push([x, y]);
-        this.currentPath = new Path({
-          points: this.currentPathPoints,
-          translateX: -this.translateX,
-          translateY: -this.translateY,
-          scale: this.scale,
-        });
+      this.initialTouchDistance = Math.sqrt(
+        Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
+        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+      );
 
-        console.log('touchstart 1');
-      }
+      this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+      this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
 
-      if (this.currentTouchEvents.length === 2) {
+      console.log('touchstart 2');
+    }
 
-        this.currentPathPoints = [];
-        this.currentPath = undefined;
+    if (this.currentTouchEvents.length === 1) {
 
-        this.initialTouchDistance = Math.sqrt(
-          Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
-        );
+      const x = Math.round(event.touches[0].clientX);
+      const y = Math.round(event.touches[0].clientY);
 
-        this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
-        this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+      this.currentPathPoints.push([x, y]);
+      this.currentPath = new Path({
+        points: this.currentPathPoints,
+        translateX: -this.translateX,
+        translateY: -this.translateY,
+        scale: this.scale,
+      });
 
-        console.log('touchstart 2');
-      }
-    }, 50);
+      console.log('touchstart 1');
+    }
+
+   
 
   }
 
