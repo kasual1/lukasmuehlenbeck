@@ -43,6 +43,7 @@ import { Drawing } from '../models/drawing.model';
         [id]="path.id"
         [attr.height]="path.height"
         [attr.width]="path.width"
+        [attr.preserveAspectRatio]="'xMidYMid meet'"
         [style.display]="path.visible ? 'block' : 'none'"
         [style.left.px]="0"
         [style.top.px]="0"
@@ -51,6 +52,7 @@ import { Drawing } from '../models/drawing.model';
         [attr.viewBox]="path | viewbox"
       >
         <path
+          [attr.shape-rendering]="'geometricPrecision'"
           [attr.d]="path.d"
           [attr.fill]="path.fill"
           [attr.stroke]="path.stroke"
@@ -106,6 +108,8 @@ import { Drawing } from '../models/drawing.model';
     -moz-transform-origin: top left;
     transform-origin: top left;
     overflow: visible;
+    shape-rendering: geometricPrecision;
+    image-rendering: -webkit-optimize-contrast;
   }
   `,
 })
