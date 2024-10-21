@@ -433,24 +433,18 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       const newScale = this.scale * scaleRatio;
 
       if (newScale > this.scaleMax || newScale < this.scaleMin) {
-        const translateXAdjustment =
-          (midpointX - this.translateX) * (scaleRatio - 1);
-        const translateYAdjustment =
-          (midpointY - this.translateY) * (scaleRatio - 1);
-
-        this.translateX += midpointX - this.startX - translateXAdjustment;
-        this.translateY += midpointY - this.startY - translateYAdjustment;
-      } else {
-        const translateXAdjustment =
-          (midpointX - this.translateX) * (scaleRatio - 1);
-        const translateYAdjustment =
-          (midpointY - this.translateY) * (scaleRatio - 1);
-
-        this.translateX += midpointX - this.startX - translateXAdjustment;
-        this.translateY += midpointY - this.startY - translateYAdjustment;
-        this.scale = newScale;
-        this.initialTouchDistance = currentTouchDistance;
+        return;
       }
+      
+      const translateXAdjustment =
+        (midpointX - this.translateX) * (scaleRatio - 1);
+      const translateYAdjustment =
+        (midpointY - this.translateY) * (scaleRatio - 1);
+
+      this.translateX += midpointX - this.startX - translateXAdjustment;
+      this.translateY += midpointY - this.startY - translateYAdjustment;
+      this.scale = newScale;
+      this.initialTouchDistance = currentTouchDistance;
 
       this.startX = midpointX;
       this.startY = midpointY;
@@ -499,7 +493,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   private updateObjectsInViewport() {
 
-    const padding = 5; 
+    const padding = 5;
 
     this.drawing.paths.forEach((path) => {
       path.visible = path.isInViewport(
