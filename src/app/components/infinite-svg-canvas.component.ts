@@ -106,7 +106,7 @@ import { Drawing } from '../models/drawing.model';
     -moz-transform-origin: top left;
     transform-origin: top left;
     overflow: visible;
-    shape-rendering: geometricPrecision;
+    shape-rendering: crispEdges;
   }
   `,
 })
@@ -494,13 +494,16 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   }
 
   private updateObjectsInViewport() {
+
+    const padding = 100; // Adjust the padding value as needed
+
     this.drawing.paths.forEach((path) => {
       path.visible = path.isInViewport(
         {
-          x: -this.translateX / this.scale,
-          y: -this.translateY / this.scale,
-          width: window.innerWidth / this.scale,
-          height: window.innerHeight / this.scale,
+          x: (-this.translateX - padding) / this.scale,
+          y: (-this.translateY - padding) / this.scale,
+          width: (window.innerWidth + 2 * padding) / this.scale,
+          height: (window.innerHeight + 2 * padding) / this.scale,
         },
         this.scale
       );
