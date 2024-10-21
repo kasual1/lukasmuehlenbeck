@@ -493,7 +493,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   private updateObjectsInViewport() {
 
-    const padding = 0; 
+    const padding = 1; 
 
     this.drawing.paths.forEach((path) => {
       path.visible = path.isInViewport(
