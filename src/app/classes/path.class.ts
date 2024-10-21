@@ -204,6 +204,8 @@ export class Path {
   }
 
   private isNotTooLargeAtScale(scale: number): boolean {
-		return  (scale / this.scale) < 150;
+		const maxWidth = window.innerWidth * 8;
+		const maxHeight = window.innerHeight * 8;
+		return (this.width / this.scale) * scale < maxWidth && (this.height / this.scale) * scale < maxHeight;
   }
 }
