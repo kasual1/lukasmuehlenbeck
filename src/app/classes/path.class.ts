@@ -94,7 +94,7 @@ export class Path {
   }
 
   private initializeDimensions(): void {
-    const padding = this.strokeWidth;
+    const padding = this.strokeWidth + 2;
     this.width =
       Math.max(...this.points.map((p) => p[0])) -
       Math.min(...this.points.map((p) => p[0])) +
@@ -110,7 +110,7 @@ export class Path {
   }
 
   private setPosition(): void {
-    const padding = this.strokeWidth;
+    const padding = this.strokeWidth + 2;
     this.x = this.topLeft[0] - padding / 2;
     this.y = this.topLeft[1] - padding / 2;
   }
