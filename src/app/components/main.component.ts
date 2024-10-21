@@ -18,14 +18,12 @@ import { DrawingsService } from '../services/drawings.service';
 		DrawingCarouselComponent
 	],
 	template: `
-   <app-carousel
-    [index]="index"
-    [drawings]="drawings"
-    (add)="onAdd()"
-    (remove)="onRemove($event)"
-    (drawingChange)="onDrawingChange($event)"
-    (indexChange)="onIndexChange($event)"
-  ></app-carousel>
+	<app-carousel
+		[index]="index"
+		[drawings]="drawings"
+		(drawingChange)="onDrawingChange($event)"
+		(indexChange)="onIndexChange($event)"
+	></app-carousel>
   `,
 	styles: ``
 })
@@ -69,24 +67,17 @@ export class MainComponent implements OnInit, OnDestroy {
 	}
 
 	onDrawingChange(drawing: Drawing): void {
-		// TODO: Save drawing
+		const json = JSON.stringify({
+			...drawing,
+			paths: drawing.paths.map(path => path.options)
+		});
+		console.log(json);
 	}
 
 	onIndexChange(index: number): void {
-		this.router.navigate([this.drawings[index].id]);
-	}
-
-	onAdd(): void {
-		const newDrawing = this.drawingsService.createDrawing();
-		this.drawings = [newDrawing, ...this.drawings];
-		this.router.navigate([newDrawing.id]);
-	}
-
-	onRemove(drawing: Drawing): void {
-		const index = this.drawings.findIndex(d => d.id === drawing.id);
-		const newIndex = index > 0 ? index - 1 : 0;
-		this.drawings = this.drawings.filter(d => d.id !== drawing.id);
-		this.router.navigate([this.drawings[newIndex].id]);
+		if (index < this.drawings.length) {
+			this.router.navigate([this.drawings[index].id]);
+		}
 	}
 
 	private getDrawingIndex(id: string): number {
