@@ -433,8 +433,13 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       const newScale = this.scale * scaleRatio;
 
       if (newScale > this.scaleMax || newScale < this.scaleMin) {
-        this.translateX += midpointX - this.startX;
-        this.translateY += midpointY - this.startY;
+        const translateXAdjustment =
+          (midpointX - this.translateX) * (scaleRatio - 1);
+        const translateYAdjustment =
+          (midpointY - this.translateY) * (scaleRatio - 1);
+
+        this.translateX += midpointX - this.startX - translateXAdjustment;
+        this.translateY += midpointY - this.startY - translateYAdjustment;
       } else {
         const translateXAdjustment =
           (midpointX - this.translateX) * (scaleRatio - 1);
