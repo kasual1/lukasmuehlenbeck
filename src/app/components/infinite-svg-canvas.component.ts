@@ -117,7 +117,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   drawing!: Drawing;
 
   @Input()
-  isDebugPanelVisible: boolean = false;
+  isDebugPanelVisible: boolean = true;
 
   @Output()
   scaleChange = new EventEmitter<number>();
