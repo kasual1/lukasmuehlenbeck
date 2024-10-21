@@ -1,19 +1,15 @@
 import { defineEventHandler } from 'h3';
-import { promises as fs } from 'fs';
-import * as path from 'path';
-import { Drawing } from '../../models/drawing.model';
-import { dateReviver } from '../../utils/date-reviver';
+import { drawings } from '../../data/drawings';
 
 export default defineEventHandler(async (event) => {
 	try {
-		const filePath = path.resolve('src/server/data/drawings.json');
-		const data = await fs.readFile(filePath, 'utf-8');
-		const drawings: Drawing[] = JSON.parse(data, dateReviver);
+
 		const today = new Date();
 
-		const releasedDrawings = drawings.filter(drawing => drawing.releaseDate <= today);
-
-		return releasedDrawings;
+		return drawings
+				.filter(drawing => drawing.releaseDate <= today)
+				.sort((a, b) => a.releaseDate.getTime() - b.releaseDate.getTime());
+				
 	} catch (error: any) {
 		return { error: error.message };
 	}
