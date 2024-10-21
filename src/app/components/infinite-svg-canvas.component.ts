@@ -141,7 +141,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   translateY: number = 0;
 
-  scale: number = 1;
+  scale: number = 0.0001;
 
   scaleStep: number = 0.05;
 
@@ -238,6 +238,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       },
       { passive: false }
     );
+
+    this.fitPathsToViewport();
   }
 
   @HostListener('contextmenu', ['$event'])
