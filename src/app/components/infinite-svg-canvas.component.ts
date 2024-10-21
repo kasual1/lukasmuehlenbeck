@@ -43,7 +43,6 @@ import { Drawing } from '../models/drawing.model';
         [id]="path.id"
         [attr.height]="path.height"
         [attr.width]="path.width"
-        [attr.preserveAspectRatio]="'xMidYMid meet'"
         [style.display]="path.visible ? 'block' : 'none'"
         [style.left.px]="0"
         [style.top.px]="0"
@@ -52,7 +51,6 @@ import { Drawing } from '../models/drawing.model';
         [attr.viewBox]="path | viewbox"
       >
         <path
-          [attr.shape-rendering]="'geometricPrecision'"
           [attr.d]="path.d"
           [attr.fill]="path.fill"
           [attr.stroke]="path.stroke"
@@ -109,7 +107,6 @@ import { Drawing } from '../models/drawing.model';
     transform-origin: top left;
     overflow: visible;
     shape-rendering: geometricPrecision;
-    image-rendering: -webkit-optimize-contrast;
   }
   `,
 })
@@ -437,18 +434,19 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       const newScale = this.scale * scaleRatio;
 
       if (newScale > this.scaleMax || newScale < this.scaleMin) {
-        return;
+        this.translateX += midpointX - this.startX;
+        this.translateY += midpointY - this.startY;
+      } else {
+        const translateXAdjustment =
+          (midpointX - this.translateX) * (scaleRatio - 1);
+        const translateYAdjustment =
+          (midpointY - this.translateY) * (scaleRatio - 1);
+
+        this.translateX += midpointX - this.startX - translateXAdjustment;
+        this.translateY += midpointY - this.startY - translateYAdjustment;
+        this.scale = newScale;
       }
 
-      const translateXAdjustment =
-        (midpointX - this.translateX) * (scaleRatio - 1);
-      const translateYAdjustment =
-        (midpointY - this.translateY) * (scaleRatio - 1);
-
-      this.translateX += midpointX - this.startX - translateXAdjustment;
-      this.translateY += midpointY - this.startY - translateYAdjustment;
-
-      this.scale = newScale;
       this.initialTouchDistance = currentTouchDistance;
       this.startX = midpointX;
       this.startY = midpointY;
