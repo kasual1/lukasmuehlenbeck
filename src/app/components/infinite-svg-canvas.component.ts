@@ -471,13 +471,51 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     this.currentPathPoints = [];
 
     const smallChange = 0.00001; // Adjust the value as needed
-    this.translateX += smallChange;
-    this.translateY += smallChange;
-
-    this.scale -= smallChange;
+    this.simulateTwoFingerTouchMove(smallChange);
 
     this.rerender = true;
     this.drawingChange.emit(this.drawing);
+  }
+
+  private simulateTwoFingerTouchMove(smallChange: number) {
+    // Apply a small change in scale
+    this.scale -= smallChange;
+  
+    // Manually trigger the touch move event
+    const touchMoveEvent = new TouchEvent('touchmove', {
+      touches: [
+        new Touch({
+          identifier: 1,
+          target: this.host.nativeElement,
+          clientX: 0,
+          clientY: 0,
+        }),
+        new Touch({
+          identifier: 2,
+          target: this.host.nativeElement,
+          clientX: 0,
+          clientY: 0,
+        }),
+      ],
+      changedTouches: [
+        new Touch({
+          identifier: 1,
+          target: this.host.nativeElement,
+          clientX: 0,
+          clientY: 0,
+        }),
+        new Touch({
+          identifier: 2,
+          target: this.host.nativeElement,
+          clientX: 0,
+          clientY: 0,
+        }),
+      ],
+      bubbles: true,
+      cancelable: true,
+    });
+  
+    this.elementRef.nativeElement.dispatchEvent(touchMoveEvent);
   }
 
   private startAnimationLoop() {
