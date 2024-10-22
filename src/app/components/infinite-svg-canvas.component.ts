@@ -41,8 +41,8 @@ import { Drawing } from '../models/drawing.model';
       <svg
         xmlns="http://www.w3.org/2000/svg"
         [id]="path.id"
-        [attr.height]="path.height"
-        [attr.width]="path.width"
+        [style.height]="path.height + 'px'"
+        [style.width]="path.width + 'px'"
         [style.display]="path.visible ? 'block' : 'none'"
         [style.left.px]="0"
         [style.top.px]="0"
@@ -60,8 +60,8 @@ import { Drawing } from '../models/drawing.model';
       } @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        [attr.height]="currentPath.height"
-        [attr.width]="currentPath.width"
+        [style.height]="currentPath.height + 'px'"
+        [style.width]="currentPath.width + 'px'"
         [style.left.px]="0"
         [style.top.px]="0"
         [style.position]="'absolute'"
