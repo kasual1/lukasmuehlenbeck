@@ -106,6 +106,7 @@ import { Drawing } from '../models/drawing.model';
     -moz-transform-origin: top left;
     transform-origin: top left;
     overflow: visible;
+    -webkit-overflow-scrolling: touch;
   }
   `,
 })
