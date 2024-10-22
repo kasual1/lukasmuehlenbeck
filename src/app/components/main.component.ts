@@ -71,7 +71,6 @@ export class MainComponent implements OnInit, OnDestroy {
 			...drawing,
 			paths: drawing.paths.map(path => path.options)
 		});
-		console.log(json);
 	}
 
 	onIndexChange(index: number): void {

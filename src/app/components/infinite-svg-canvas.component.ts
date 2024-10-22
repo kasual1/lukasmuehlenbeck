@@ -54,6 +54,7 @@ import { Drawing } from '../models/drawing.model';
           [attr.d]="path.d"
           [attr.fill]="path.fill"
           [attr.stroke]="path.stroke"
+          [style.overflow]="'visible'"
         />
       </svg>
       } @if(currentPath){
@@ -71,6 +72,7 @@ import { Drawing } from '../models/drawing.model';
           [attr.d]="currentPath.d"
           [attr.fill]="currentPath.fill"
           [attr.stroke]="currentPath.stroke"
+          [style.overflow]="'visible'"
         />
       </svg>
       }
