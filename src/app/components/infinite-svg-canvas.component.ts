@@ -474,6 +474,10 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     this.currentPath = undefined;
     this.currentPathPoints = [];
 
+    const smallChange = 0.01; // Adjust the value as needed
+    this.translateX += smallChange;
+    this.translateY += smallChange;
+
     this.rerender = true;
     this.drawingChange.emit(this.drawing);
   }
