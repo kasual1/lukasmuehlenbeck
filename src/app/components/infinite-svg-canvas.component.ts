@@ -49,6 +49,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="path | transformationMatrix"
         [attr.viewBox]="path | viewbox"
+        preserveAspectRatio="xMidYMid meet"
       >
         <path
           [attr.d]="path.d"
@@ -66,6 +67,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="currentPath | transformationMatrix"
         [attr.viewBox]="currentPath | viewbox"
+        preserveAspectRatio="xMidYMid meet"
       >
         <path
           [attr.d]="currentPath.d"
@@ -99,6 +101,7 @@ import { Drawing } from '../models/drawing.model';
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
+    will-change: transform;
   }
 
   svg {
@@ -107,6 +110,7 @@ import { Drawing } from '../models/drawing.model';
     transform-origin: top left;
     overflow: visible;
     -webkit-overflow-scrolling: touch;
+    will-change: transform;
   }
   `,
 })
