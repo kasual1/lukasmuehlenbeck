@@ -515,7 +515,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       cancelable: true,
     });
   
-    this.elementRef.nativeElement.dispatchEvent(touchMoveEvent);
+    this.host.nativeElement.dispatchEvent(touchMoveEvent);
   }
 
   private startAnimationLoop() {
