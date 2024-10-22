@@ -72,7 +72,6 @@ import { Drawing } from '../models/drawing.model';
           [attr.d]="currentPath.d"
           [attr.fill]="currentPath.fill"
           [attr.stroke]="currentPath.stroke"
-          [style.overflow]="'visible'"
         />
       </svg>
       }
@@ -101,7 +100,6 @@ import { Drawing } from '../models/drawing.model';
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
-    will-change: transform;
   }
 
   svg {
@@ -109,8 +107,6 @@ import { Drawing } from '../models/drawing.model';
     -moz-transform-origin: top left;
     transform-origin: top left;
     overflow: visible;
-    -webkit-overflow-scrolling: touch;
-    will-change: transform;
   }
   `,
 })
