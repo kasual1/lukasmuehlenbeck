@@ -470,7 +470,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     this.currentPath = undefined;
     this.currentPathPoints = [];
 
-    const smallChange = 0.00001; // Adjust the value as needed
+    const smallChange = 0.00000001; // Adjust the value as needed
     this.simulateTwoFingerTouchMove(smallChange);
 
     this.rerender = true;
