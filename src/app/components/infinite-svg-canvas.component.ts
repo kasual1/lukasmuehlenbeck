@@ -66,6 +66,7 @@ import { Drawing } from '../models/drawing.model';
         [style.left.px]="0"
         [style.top.px]="0"
         [style.position]="'absolute'"
+        [style.display]="'block'"
         [style.transform]="currentPath | transformationMatrix"
         [attr.viewBox]="currentPath | viewbox"
         overflow="visible"
