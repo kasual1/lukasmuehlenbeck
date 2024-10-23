@@ -516,6 +516,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   private updateTransform() {
     this.scaleChange.emit(this.scale);
     this.origin.nativeElement.style.transform = 'none';
+    this.origin.nativeElement.offsetHeight;
     this.origin.nativeElement.style.transform = `matrix(${this.scale}, 0, 0, ${this.scale}, ${this.translateX}, ${this.translateY})`;
   }
 
