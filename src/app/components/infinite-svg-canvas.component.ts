@@ -49,6 +49,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="path | transformationMatrix"
         [attr.viewBox]="path | viewbox"
+        preserveAspectRatio="none"
       >
         <path
           [attr.d]="path.d"
@@ -67,6 +68,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="currentPath | transformationMatrix"
         [attr.viewBox]="currentPath | viewbox"
+        preserveAspectRatio="none"
       >
         <path
           [attr.d]="currentPath.d"
