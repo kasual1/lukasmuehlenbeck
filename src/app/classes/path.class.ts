@@ -66,9 +66,10 @@ export class Path {
     this.strokeWidth = options.strokeWidth ?? 8;
     this.fill = options.fill ?? 'black';
 
-    this.initializeDimensions();
     this.d = this.generateSvgPath();
 
+
+    this.initializeDimensions();
     this.setPosition();
     this.updateTranslation();
   }
