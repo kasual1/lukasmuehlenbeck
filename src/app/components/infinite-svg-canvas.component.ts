@@ -121,7 +121,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   drawing!: Drawing;
 
   @Input()
-  isDebugPanelVisible: boolean = true;
+  isDebugPanelVisible: boolean = false;
 
   @Output()
   scaleChange = new EventEmitter<number>();
@@ -147,7 +147,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   scale: number = 0.0001;
 
-  scaleStep: number = 0.05;
+  scaleStep: number = 0.025;
 
   scaleMax: number = 1000;
 
