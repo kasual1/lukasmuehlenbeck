@@ -49,13 +49,13 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="path | transformationMatrix"
         [attr.viewBox]="path | viewbox"
+        overflow="visible"
         preserveAspectRatio="none"
       >
         <path
           [attr.d]="path.d"
           [attr.fill]="path.fill"
           [attr.stroke]="path.stroke"
-          [style.overflow]="'visible'"
         />
       </svg>
       } @if(currentPath){
@@ -68,6 +68,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="currentPath | transformationMatrix"
         [attr.viewBox]="currentPath | viewbox"
+        overflow="visible"
         preserveAspectRatio="none"
       >
         <path
