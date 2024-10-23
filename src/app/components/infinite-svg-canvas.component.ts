@@ -149,7 +149,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   scaleStep: number = 0.05;
 
-  scaleMax: number = 1000;
+  scaleMax: number = 10000;
 
   scaleMin: number = 0.0001;
 
