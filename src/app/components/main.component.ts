@@ -50,7 +50,11 @@ export class MainComponent implements OnInit, OnDestroy {
 				takeUntil(this.isDestroyed$)
 			)
 			.subscribe((drawings) => {
-				this.drawings = drawings;
+				this.drawings = [{
+          id: '1',
+          releaseDate: new Date(),
+          paths: []
+        }];
 			});
 
 		this.route.params

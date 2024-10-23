@@ -96,7 +96,6 @@ import { Drawing } from '../models/drawing.model';
     left: 0;
     height: 0;
     width: 0;
-    overflow: visible;
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
@@ -106,7 +105,6 @@ import { Drawing } from '../models/drawing.model';
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
-    overflow: visible;
   }
   `,
 })
@@ -495,7 +493,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   private updateObjectsInViewport() {
 
-    const padding = 25; 
+    const padding = 25;
 
     this.drawing.paths.forEach((path) => {
       path.visible = path.isInViewport(
