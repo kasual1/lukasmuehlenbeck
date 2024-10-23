@@ -49,6 +49,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="path | transformationMatrix"
         [attr.viewBox]="path | viewbox"
+        [style.overflow]="'visible'"
         overflow="visible"
         preserveAspectRatio="none"
       >
@@ -68,6 +69,7 @@ import { Drawing } from '../models/drawing.model';
         [style.position]="'absolute'"
         [style.transform]="currentPath | transformationMatrix"
         [attr.viewBox]="currentPath | viewbox"
+        [style.overflow]="'visible'"
         overflow="visible"
         preserveAspectRatio="none"
       >
