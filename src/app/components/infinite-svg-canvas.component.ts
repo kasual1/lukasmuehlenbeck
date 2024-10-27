@@ -41,8 +41,8 @@ import { Drawing } from '../models/drawing.model';
       <svg
         xmlns="http://www.w3.org/2000/svg"
         [id]="path.id"
-        [attr.height]="path.height"
-        [attr.width]="path.width"
+        [style.height]="path.height"
+        [style.width]="path.width"
         [style.display]="path.visible ? 'block' : 'none'"
         [style.left.px]="0"
         [style.top.px]="0"
@@ -54,14 +54,13 @@ import { Drawing } from '../models/drawing.model';
           [attr.d]="path.d"
           [attr.fill]="path.fill"
           [attr.stroke]="path.stroke"
-          [style.overflow]="'visible'"
         />
       </svg>
       } @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        [attr.height]="currentPath.height"
-        [attr.width]="currentPath.width"
+        [style.height]="currentPath.height"
+        [style.width]="currentPath.width"
         [style.left.px]="0"
         [style.top.px]="0"
         [style.position]="'absolute'"
@@ -97,10 +96,10 @@ import { Drawing } from '../models/drawing.model';
     left: 0;
     height: 0;
     width: 0;
-    overflow: visible;
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
+    overflow: visible;
   }
 
   svg {
@@ -496,7 +495,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   private updateObjectsInViewport() {
 
-    const padding = 25; 
+    const padding = 25;
 
     this.drawing.paths.forEach((path) => {
       path.visible = path.isInViewport(
@@ -513,6 +512,11 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
 
   private updateTransform() {
     this.scaleChange.emit(this.scale);
+
+    // Force trigger reflow to fix iOS rendering issues
+    this.origin.nativeElement.style.transform = 'none';
+    this.origin.nativeElement.offsetHeight;
+
     this.origin.nativeElement.style.transform = `matrix(${this.scale}, 0, 0, ${this.scale}, ${this.translateX}, ${this.translateY})`;
   }
 
