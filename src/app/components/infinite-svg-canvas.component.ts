@@ -79,13 +79,14 @@ import { Drawing } from '../models/drawing.model';
   `,
   styles: `
   :host{
+    position: relative;
     height: 100vh;
     width: 100vw;
     overflow: hidden;
   }
 
   .debug-panel{
-    position: fixed;
+    position: absolute;
     top: 0;
     right: 0;
   }
@@ -118,7 +119,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
   drawing!: Drawing;
 
   @Input()
-  isDebugPanelVisible: boolean = true;
+  isDebugPanelVisible: boolean = false;
 
   @Output()
   scaleChange = new EventEmitter<number>();
@@ -557,6 +558,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     const centerY = (minY + maxY) / 2;
     this.translateX = viewportWidth / 2 - centerX * this.scale;
     this.translateY = viewportHeight / 2 - centerY * this.scale;
+
 
     this.rerender = true;
   }

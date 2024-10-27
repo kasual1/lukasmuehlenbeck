@@ -98,7 +98,7 @@ import { Drawing } from '../models/drawing.model';
         justify-content: center;
       }
 
-      @media (min-width: 768px) {
+      @media (min-width: 641px) {
         .button-forwards {
           position: fixed;
           right: 0;
@@ -124,7 +124,7 @@ import { Drawing } from '../models/drawing.model';
         }
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 640px) {
         .button-forwards {
           position: fixed;
           bottom: 0;
@@ -182,7 +182,7 @@ export class DrawingCarouselComponent implements OnChanges {
   }
 
   get isMobile() {
-    return window.innerWidth < 768;
+    return window.innerWidth < 641;
   }
 
   constructor() { }
@@ -206,7 +206,7 @@ export class DrawingCarouselComponent implements OnChanges {
 
   onScaleChange(scale: number | undefined): void {
     if (scale !== undefined) {
-      if (scale < 0.8 || scale > 1.2) {
+      if (scale > 0.0002) {
         this.controls.opacity = 0;
         this.controls.pointerEvents = 'none';
       } else {
