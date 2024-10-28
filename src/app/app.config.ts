@@ -8,6 +8,7 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { requestContextInterceptor } from '@analogjs/router';
 import { provideRouter } from '@angular/router';
 import { MainComponent } from './components/main.component';
+import { httpInterceptor } from './interceptors/http.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,7 +25,10 @@ export const appConfig: ApplicationConfig = {
     ]),
     provideHttpClient(
       withFetch(),
-      withInterceptors([requestContextInterceptor])
+      withInterceptors([
+        requestContextInterceptor,
+        httpInterceptor
+      ])
     ),
     provideClientHydration(),
   ],
