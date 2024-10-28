@@ -8,8 +8,10 @@ import {
   HostListener,
   Input,
   NgZone,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { Path } from '../classes/path.class';
@@ -110,7 +112,7 @@ import { Drawing } from '../models/drawing.model';
   }
   `,
 })
-export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
+export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewInit {
   @ViewChild('origin')
   origin!: ElementRef;
 
@@ -169,6 +171,14 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef
   ) { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes['drawing']){
+      this.translateX = this.drawing.translateX;
+      this.translateY = this.drawing.translateY;
+      this.rerender = true;
+    }
+  }
 
   ngOnInit(): void {
     this.ngZone.runOutsideAngular(() => {
@@ -239,9 +249,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       },
       { passive: false }
     );
-
-    this.rerender = true;
-
   }
 
   @HostListener('contextmenu', ['$event'])

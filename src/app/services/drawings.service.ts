@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { map, Observable, of } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { Drawing } from '../models/drawing.model';
 import { UuidService } from './uuid.service';
 import { HttpClient } from '@angular/common/http';
@@ -16,35 +16,39 @@ export class DrawingsService {
 				const viewportWidth = window.innerWidth;
 				const viewportHeight = window.innerHeight;
 
-				// Compute scale ratio to fit boundingBox in viewport
-				const scaleRatio = Math.min(viewportWidth / boundingBox.width, viewportHeight / boundingBox.height);
+				//Apply padding to bounding box
+				const paddedBoundingBox = {
+					x: boundingBox.x - 100,
+					y: boundingBox.y - 100,
+					width: boundingBox.width + 200,
+					height: boundingBox.height + 200
+				}
 
-				// Compute adjusted translations to fit boundingBox in viewport
-				const translateX = (viewportWidth - boundingBox.width * scaleRatio) / 2 - boundingBox.x * scaleRatio;
-				const translateY = (viewportHeight - boundingBox.height * scaleRatio) / 2 - boundingBox.y * scaleRatio;
+				// Compute scale ratio to fit boundingBox in viewport
+				const scaleRatio = Math.min(viewportWidth / paddedBoundingBox.width, viewportHeight / paddedBoundingBox.height);
+
+				// Compute translateX and translateY to center boundingBox in viewport
+				const translateX = (viewportWidth - paddedBoundingBox.width * scaleRatio) / 2 - paddedBoundingBox.x * scaleRatio;
+				const translateY = (viewportHeight - paddedBoundingBox.height * scaleRatio) / 2 - paddedBoundingBox.y * scaleRatio;
 
 				return {
 					id: drawing.id,
 					releaseDate: new Date(drawing.releaseDate),
 					paths: drawing.paths.map((path: any) => {
 
-						// Adjust points to fit in viewport
-						const points: number[][] = path.points.map((point: number[]) => {
-							return [point[0] / scaleRatio, point[1] / scaleRatio];
-						});
-
 
 						// Adjust scale to fit in viewport
 						const scale = path.scale / scaleRatio;
 
-
 						return new Path({
-							points: points,
-							translateX: translateX,
-							translateY: translateY,
+							points: path.points,
+							translateX: path.translateX,
+							translateY: path.translateY,
 							scale: scale,
 						})
-					})
+					}),
+					translateX: translateX,
+					translateY: translateY
 				}
 			}))
 		)
@@ -54,7 +58,9 @@ export class DrawingsService {
 		return {
 			id: this.uuidService.createUuid(),
 			releaseDate: new Date(),
-			paths: []
+			paths: [],
+			translateX: 0,
+			translateY: 0
 		}
 	}
 
