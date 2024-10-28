@@ -3,6 +3,7 @@ import { Path } from '../classes/path.class';
 
 @Pipe({
   name: 'viewbox',
+  pure: true,
   standalone: true
 })
 export class ViewboxPipe implements PipeTransform {

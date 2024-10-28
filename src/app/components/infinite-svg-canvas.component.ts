@@ -240,7 +240,8 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
       { passive: false }
     );
 
-    this.fitPathsToViewport();
+    this.rerender = true;
+
   }
 
   @HostListener('contextmenu', ['$event'])
@@ -248,29 +249,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     event.preventDefault();
   }
 
-  @HostListener('window:orientationchange', ['$event'])
-  onOrientationChange(event: Event) {
-    setTimeout(() => {
-      this.fitPathsToViewport();
-    }, 100);
-  }
-
-  @HostListener('document:keydown', ['$event'])
-  onKeyDown(event: KeyboardEvent) {
-    if (event.key === 'Control') {
-      this.fitPathsToViewport();
-    }
-
-    if (event.key === 's') {
-      this.savePathsToLocalStorage();
-    }
-
-    if (event.key === 'Escape') {
-      this.clearLocalStorage();
-      this.drawing.paths = [];
-      this.rerender = true;
-    }
-  }
 
   onMouseDown(event: MouseEvent) {
     if (event.button === 2) {
@@ -518,53 +496,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, AfterViewInit {
     this.origin.nativeElement.offsetHeight;
 
     this.origin.nativeElement.style.transform = `matrix(${this.scale}, 0, 0, ${this.scale}, ${this.translateX}, ${this.translateY})`;
-  }
-
-  private fitPathsToViewport(padding: number = 30) {
-    if (this.drawing.paths.length === 0) {
-      return;
-    }
-
-    let minX = Infinity,
-      minY = Infinity,
-      maxX = -Infinity,
-      maxY = -Infinity;
-    this.drawing.paths.forEach((path) => {
-      const bbox = path.boundingBox;
-      minX = Math.min(minX, bbox.x);
-      minY = Math.min(minY, bbox.y);
-      maxX = Math.max(maxX, bbox.x + bbox.width);
-      maxY = Math.max(maxY, bbox.y + bbox.height);
-    });
-
-    const bboxWidth = maxX - minX;
-    const bboxHeight = maxY - minY;
-
-    const paddingX = bboxWidth * (padding / 100);
-    const paddingY = bboxHeight * (padding / 100);
-
-    minX -= paddingX;
-    minY -= paddingY;
-    maxX += paddingX;
-    maxY += paddingY;
-
-    const paddedBboxWidth = maxX - minX;
-    const paddedBboxHeight = maxY - minY;
-
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-
-    const scaleX = viewportWidth / paddedBboxWidth;
-    const scaleY = viewportHeight / paddedBboxHeight;
-    this.scale = this.getUpdatedScale(Math.min(scaleX, scaleY));
-
-    const centerX = (minX + maxX) / 2;
-    const centerY = (minY + maxY) / 2;
-    this.translateX = viewportWidth / 2 - centerX * this.scale;
-    this.translateY = viewportHeight / 2 - centerY * this.scale;
-
-
-    this.rerender = true;
   }
 
   private savePathsToLocalStorage() {
