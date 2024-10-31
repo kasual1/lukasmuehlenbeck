@@ -16,12 +16,17 @@ export class DrawingsService {
 				const viewportWidth = window.innerWidth;
 				const viewportHeight = window.innerHeight;
 
+				const isHorizontal = viewportWidth > viewportHeight;
+
+				const paddingPercentage = isHorizontal ? 0.6 : 0.2;
+        		const padding = Math.min(viewportWidth, viewportHeight) * paddingPercentage;
+
 				//Apply padding to bounding box
 				const paddedBoundingBox = {
-					x: boundingBox.x - 100,
-					y: boundingBox.y - 100,
-					width: boundingBox.width + 200,
-					height: boundingBox.height + 200
+					x: boundingBox.x - padding,
+					y: boundingBox.y - padding,
+					width: boundingBox.width + 2 * padding,
+					height: boundingBox.height + 2 * padding
 				}
 
 				// Compute scale ratio to fit boundingBox in viewport
