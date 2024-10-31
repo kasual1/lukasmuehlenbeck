@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule, RouterOutlet } from '@angular/router';
 import { InfiniteSvgCanvasComponent } from './infinite-svg-canvas.component';
 import { DrawingCarouselComponent } from './carousel.component';
-import { Subject, switchMap, takeUntil } from 'rxjs';
+import { fromEvent, Subject, takeUntil } from 'rxjs';
 import { Drawing } from '../models/drawing.model';
 import { DrawingsService } from '../services/drawings.service';
-import {BreakpointObserver, LayoutModule} from '@angular/cdk/layout';
+import { LayoutModule } from '@angular/cdk/layout';
 
 @Component({
 	selector: 'app-main',
@@ -44,7 +44,6 @@ export class MainComponent implements OnInit, OnDestroy {
 		private drawingsService: DrawingsService,
 		private router: Router,
 		private route: ActivatedRoute,
-		private breakpointObserver: BreakpointObserver
 	) { }
 
 	ngOnInit(): void {
@@ -64,14 +63,14 @@ export class MainComponent implements OnInit, OnDestroy {
 				this.index = this.getDrawingIndex(params['id']) || 0;
 			});
 
-			this.breakpointObserver.observe([
-				'(orientation: portrait)',
-  				'(orientation: landscape)',
-			]).pipe(
-				takeUntil(this.isDestroyed$),
-				switchMap(() => this.drawingsService.getDrawings$())
-			).subscribe(drawings => {
-				this.drawings = drawings;
+		fromEvent(window, 'resize')
+			.pipe(
+				takeUntil(this.isDestroyed$)
+			)
+			.subscribe(() => {
+				this.drawingsService.getDrawings$().subscribe(drawings => {
+					this.drawings = drawings;
+				});
 			});
 	}
 
@@ -96,5 +95,6 @@ export class MainComponent implements OnInit, OnDestroy {
 		const index = this.drawings.findIndex(d => d.id === id);
 		return index === -1 ? 0 : index;
 	}
+
 
 }
