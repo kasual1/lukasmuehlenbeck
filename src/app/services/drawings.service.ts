@@ -3,7 +3,7 @@ import { map, Observable } from 'rxjs';
 import { Drawing } from '../models/drawing.model';
 import { UuidService } from './uuid.service';
 import { HttpClient } from '@angular/common/http';
-import { BoundingBox, Path } from '../classes/path.class';
+import { BoundingBox, Object } from '../classes/path.class';
 
 @Injectable({ providedIn: 'root' })
 export class DrawingsService {
@@ -45,7 +45,7 @@ export class DrawingsService {
 						// Adjust scale to fit in viewport
 						const scale = path.scale / scaleRatio;
 
-						return new Path({
+						return new Object({
 							points: path.points,
 							translateX: path.translateX,
 							translateY: path.translateY,
@@ -63,13 +63,13 @@ export class DrawingsService {
 		return {
 			id: this.uuidService.createUuid(),
 			releaseDate: new Date(),
-			paths: [],
+			objects: [],
 			translateX: 0,
 			translateY: 0
 		}
 	}
 
-	private getMaxBoundingBoxFromPaths(paths: Path[]): BoundingBox {
+	private getMaxBoundingBoxFromPaths(paths: Object[]): BoundingBox {
 		// Get all points from all paths
 		const points: number[][] = paths.reduce((acc: any[], path) => acc.concat(path.points), []);
 

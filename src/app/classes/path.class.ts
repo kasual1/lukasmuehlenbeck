@@ -18,7 +18,7 @@ export interface BoundingBox {
   height: number;
 }
 
-export class Path {
+export class Object {
   id: string = '';
   points: number[][];
   d: string;
@@ -77,8 +77,8 @@ export class Path {
     return JSON.stringify(this.options);
   }
 
-  static fromJSON(json: string): Path {
-    return new Path(JSON.parse(json));
+  static fromJSON(json: string): Object {
+    return new Object(JSON.parse(json));
   }
 
   isInViewport(viewport: BoundingBox, scale: number): boolean {

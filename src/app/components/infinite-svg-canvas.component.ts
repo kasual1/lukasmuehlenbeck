@@ -14,7 +14,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { Path } from '../classes/path.class';
+import { Object } from '../classes/path.class';
 import { CommonModule } from '@angular/common';
 import { TransformationMatrixPipe } from '../pipes/transformation-matrix.pipe';
 import { ViewboxPipe } from '../pipes/viewbox.pipe';
@@ -39,23 +39,24 @@ import { Drawing } from '../models/drawing.model';
     }
 
     <div class="origin" #origin>
-      @for(path of drawing.paths; track path.id){
+      @for(object of drawing.objects; track object.id){
+        
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        [id]="path.id"
-        [style.height]="path.height"
-        [style.width]="path.width"
-        [style.display]="path.visible ? 'block' : 'none'"
+        [id]="object.id"
+        [style.height]="object.height"
+        [style.width]="object.width"
+        [style.display]="object.visible ? 'block' : 'none'"
         [style.left.px]="0"
         [style.top.px]="0"
         [style.position]="'absolute'"
-        [style.transform]="path | transformationMatrix"
-        [attr.viewBox]="path | viewbox"
+        [style.transform]="object | transformationMatrix"
+        [attr.viewBox]="object | viewbox"
       >
         <path
-          [attr.d]="path.d"
-          [attr.fill]="path.fill"
-          [attr.stroke]="path.stroke"
+          [attr.d]="object.d"
+          [attr.fill]="object.fill"
+          [attr.stroke]="object.stroke"
         />
       </svg>
       } @if(currentPath){
@@ -154,7 +155,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
   currentPathPoints: number[][] = [];
 
-  currentPath?: Path;
+  currentPath?: Object;
 
   currentTouchEventLength: number = 0;
 
@@ -163,7 +164,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   rerender: boolean = false;
 
   get visiblePaths() {
-    return this.drawing.paths.filter((path) => path.visible);
+    return this.drawing.objects.filter((path) => path.visible);
   }
 
   constructor(
@@ -270,7 +271,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const y = event.clientY;
 
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Path({
+      this.currentPath = new Object({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -292,7 +293,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const x = event.clientX;
       const y = event.clientY;
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Path({
+      this.currentPath = new Object({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -312,7 +313,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       this.isDrawing = false;
 
       if (this.currentPath) {
-        this.drawing.paths.push(this.currentPath);
+        this.drawing.objects.push(this.currentPath);
       }
 
       this.currentPath = undefined;
@@ -362,7 +363,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const y = Math.round(event.touches[0].clientY);
 
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Path({
+      this.currentPath = new Object({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -394,7 +395,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Path({
+      this.currentPath = new Object({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -449,7 +450,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     this.rerender = true;
 
     if (this.currentPath) {
-      this.drawing.paths.push(this.currentPath);
+      this.drawing.objects.push(this.currentPath);
     }
 
     this.currentPath = undefined;
@@ -482,7 +483,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
     const padding = 25;
 
-    this.drawing.paths.forEach((path) => {
+    this.drawing.objects.forEach((path) => {
       path.visible = path.isInViewport(
         {
           x: (-this.translateX - padding) / this.scale,
@@ -506,7 +507,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   }
 
   private savePathsToLocalStorage() {
-    const serializedPaths = this.drawing.paths.map((path) => path.toJSON());
+    const serializedPaths = this.drawing.objects.map((path) => path.toJSON());
     const json = JSON.stringify(serializedPaths);
 
     localStorage.setItem('paths', json);

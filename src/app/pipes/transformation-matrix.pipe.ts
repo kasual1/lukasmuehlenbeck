@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Path } from '../classes/path.class';
+import { Object } from '../classes/path.class';
 
 @Pipe({
   name: 'transformationMatrix',
@@ -8,7 +8,7 @@ import { Path } from '../classes/path.class';
 })
 export class TransformationMatrixPipe implements PipeTransform {
 
-  transform(path: Path): unknown {
+  transform(path: Object): unknown {
     return path.transformationMatrix;
   }
 

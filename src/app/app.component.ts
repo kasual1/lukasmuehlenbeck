@@ -16,7 +16,7 @@ import { LayoutModule } from '@angular/cdk/layout';
     LayoutModule,
   ],
   template: `
-      <app-infinite-svg-canvas [drawing]="drawing"></app-infinite-svg-canvas>
+      <app-infinite-svg-canvas [drawing]="drawing" [style.display]="'block'" [style.height]="'100%'" [style.width]="'100%'"></app-infinite-svg-canvas>
       `,
   styles: ``
 })
@@ -26,7 +26,7 @@ export class AppComponent implements OnInit, OnDestroy {
   drawing: Drawing = {
     id: 'unsigned',
     releaseDate: new Date('2024-11-01T11:01:30.725Z'),
-    paths: [],
+    objects: [],
     translateX: 0,
     translateY: 0,
   }

@@ -4,7 +4,6 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
 import { requestContextInterceptor } from '@analogjs/router';
 
 export const appConfig: ApplicationConfig = {
@@ -15,7 +14,6 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([
         requestContextInterceptor,
       ])
-    ),
-    provideClientHydration(),
+    )
   ],
 };

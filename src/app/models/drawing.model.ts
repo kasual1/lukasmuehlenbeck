@@ -1,9 +1,9 @@
-import { Path } from "../classes/path.class";
+import { Object } from "../classes/path.class";
 
 export interface Drawing {
 	id: string;
 	releaseDate: Date;
-	paths: Path[];
+	objects: Object[];
 	translateX: number;
 	translateY: number;
 }
