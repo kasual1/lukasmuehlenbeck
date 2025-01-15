@@ -91,6 +91,9 @@ import { Text } from '../classes/text.class';
             [style.transform]="text | transformationMatrix"
           >
           {{text.value}}
+          <svg width="100px" height="1" style="margin-bottom: -10px;"> 
+            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:1" /> 
+          </svg>
           </div>
         }
       } 

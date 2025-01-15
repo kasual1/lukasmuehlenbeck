@@ -29,7 +29,7 @@ export class AppComponent implements OnDestroy {
     releaseDate: new Date('2024-11-01T11:01:30.725Z'),
     objects: [
      new Text({
-      value: 'Sign here ____________',
+      value: 'Sign here',
       scale: 0.0001,
       translateX: 0,
       translateY: 0,
