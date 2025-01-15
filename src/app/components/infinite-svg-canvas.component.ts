@@ -525,7 +525,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   private startAnimationLoop() {
     const loop = () => {
       if (this.rerender) {
-        console.log('rerender');
         this.updateObjectsInViewport();
         this.updateTransform();
         this.cdr.detectChanges();
