@@ -50,6 +50,7 @@ import { Text } from '../classes/text.class';
 
           <svg
             xmlns="http://www.w3.org/2000/svg"
+            class="path"
             [id]="path.id"
             [style.height]="path.height"
             [style.width]="path.width"
@@ -75,15 +76,18 @@ import { Text } from '../classes/text.class';
           @let text = object | as: TextClass;
 
           <div
+            class="text"
             [id]="text.id"
             [style.height]="text.height + 'px'"
             [style.width]="text.width + 'px'"
-            [style.display]="text.visible ? 'block' : 'none'"
+            [style.display]="'flex'"
+            [style.justifyContent]="'center'"
+            [style.alignItems]="'center'"
             [style.left.px]="0"
             [style.top.px]="0"
             [style.position]="'absolute'"
             [style.color]="'black'"
-            [style.backgroundColor]="'red'"
+            [style.cursor]="'default'"
             [style.transform]="text | transformationMatrix"
           >
           {{text.value}}
@@ -94,6 +98,7 @@ import { Text } from '../classes/text.class';
       @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
+        class="path"
         [style.height]="currentPath.height"
         [style.width]="currentPath.width"
         [style.left.px]="0"
@@ -131,16 +136,23 @@ import { Text } from '../classes/text.class';
     left: 0;
     height: 0;
     width: 0;
+    -webkit-transform-origin: center;
+    -moz-transform-origin: center;
+    transform-origin: center;
+    overflow: visible;
+  }
+
+  .path {
     -webkit-transform-origin: top left;
     -moz-transform-origin: top left;
     transform-origin: top left;
     overflow: visible;
   }
 
-  svg {
-    -webkit-transform-origin: top left;
-    -moz-transform-origin: top left;
-    transform-origin: top left;
+  .text{
+    -webkit-transform-origin: center;
+    -moz-transform-origin: center;
+    transform-origin: center;
     overflow: visible;
   }
   `,
@@ -153,7 +165,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   drawing!: Drawing;
 
   @Input()
-  isDebugPanelVisible: boolean = true;
+  isDebugPanelVisible: boolean = false;
 
   @Output()
   scaleChange = new EventEmitter<number>();
@@ -214,6 +226,15 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       this.translateX = this.drawing.translateX;
       this.translateY = this.drawing.translateY;
       this.rerender = true;
+
+      this.drawing.objects.forEach(object => {
+        
+        if(object instanceof Text){
+          object.centerInViewport();
+          this.rerender = true;
+        }
+        
+      });
     }
   }
 
@@ -499,6 +520,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   private startAnimationLoop() {
     const loop = () => {
       if (this.rerender) {
+        console.log('rerender');
         this.updateObjectsInViewport();
         this.updateTransform();
         this.cdr.detectChanges();

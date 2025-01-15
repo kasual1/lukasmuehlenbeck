@@ -8,8 +8,8 @@ import { ObjectBase } from '../classes/object-base.class';
 })
 export class TransformationMatrixPipe implements PipeTransform {
 
-  transform(path: ObjectBase): unknown {
-    return path.transformationMatrix;
+  transform(object: ObjectBase): unknown {
+    return object.transformationMatrix;
   }
 
 }

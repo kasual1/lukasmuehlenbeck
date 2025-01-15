@@ -21,4 +21,12 @@ export class Text extends ObjectBase {
 		this.width = options.width;
 		this.height = options.height;
 	}
+
+	centerInViewport(): void {
+		const viewportWidth = window.innerWidth;
+		const viewportHeight = window.innerHeight;
+
+		this.translateX = ((viewportWidth - this.width) / this.scale / 2) + this.width / 2 / this.scale;
+		this.translateY =  ((viewportHeight - this.height) / this.scale / 2) +  this.height / 2 / this.scale;
+	}
 }
