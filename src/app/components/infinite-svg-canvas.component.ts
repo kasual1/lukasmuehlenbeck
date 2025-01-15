@@ -14,16 +14,19 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { Object } from '../classes/path.class';
 import { CommonModule } from '@angular/common';
 import { TransformationMatrixPipe } from '../pipes/transformation-matrix.pipe';
 import { ViewboxPipe } from '../pipes/viewbox.pipe';
 import { Drawing } from '../models/drawing.model';
+import { Path } from '../classes/path.class';
+import { InstanceofPipe } from '../pipes/instanceof.pipe';
+import { AsPipe } from '../pipes/as.pipe';
+import { Text } from '../classes/text.class';
 
 @Component({
   selector: 'app-infinite-svg-canvas',
   standalone: true,
-  imports: [CommonModule, TransformationMatrixPipe, ViewboxPipe],
+  imports: [CommonModule, TransformationMatrixPipe, ViewboxPipe, InstanceofPipe, AsPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
 
@@ -41,25 +44,54 @@ import { Drawing } from '../models/drawing.model';
     <div class="origin" #origin>
       @for(object of drawing.objects; track object.id){
         
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        [id]="object.id"
-        [style.height]="object.height"
-        [style.width]="object.width"
-        [style.display]="object.visible ? 'block' : 'none'"
-        [style.left.px]="0"
-        [style.top.px]="0"
-        [style.position]="'absolute'"
-        [style.transform]="object | transformationMatrix"
-        [attr.viewBox]="object | viewbox"
-      >
-        <path
-          [attr.d]="object.d"
-          [attr.fill]="object.fill"
-          [attr.stroke]="object.stroke"
-        />
-      </svg>
-      } @if(currentPath){
+        @if(object | instanceof: PathClass){
+
+          @let path = object | as: PathClass;
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            [id]="path.id"
+            [style.height]="path.height"
+            [style.width]="path.width"
+            [style.display]="path.visible ? 'block' : 'none'"
+            [style.left.px]="0"
+            [style.top.px]="0"
+            [style.position]="'absolute'"
+            [style.transform]="path | transformationMatrix"
+            [attr.viewBox]="path  | viewbox"
+          >
+            
+            <path
+              [attr.d]="path.d"
+              [attr.fill]="path.fill"
+              [attr.stroke]="path.stroke"
+            />
+          </svg>
+
+        }
+
+        @if(object | instanceof: TextClass){
+
+          @let text = object | as: TextClass;
+
+          <div
+            [id]="text.id"
+            [style.height]="text.height + 'px'"
+            [style.width]="text.width + 'px'"
+            [style.display]="text.visible ? 'block' : 'none'"
+            [style.left.px]="0"
+            [style.top.px]="0"
+            [style.position]="'absolute'"
+            [style.color]="'black'"
+            [style.backgroundColor]="'red'"
+            [style.transform]="text | transformationMatrix"
+          >
+          {{text.value}}
+          </div>
+        }
+      } 
+      
+      @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
         [style.height]="currentPath.height"
@@ -121,7 +153,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   drawing!: Drawing;
 
   @Input()
-  isDebugPanelVisible: boolean = false;
+  isDebugPanelVisible: boolean = true;
 
   @Output()
   scaleChange = new EventEmitter<number>();
@@ -155,13 +187,17 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
   currentPathPoints: number[][] = [];
 
-  currentPath?: Object;
+  currentPath?: Path;
 
   currentTouchEventLength: number = 0;
 
   initialTouchDistance: number | null = null;
 
   rerender: boolean = false;
+
+  PathClass = Path;
+
+  TextClass = Text;
 
   get visiblePaths() {
     return this.drawing.objects.filter((path) => path.visible);
@@ -174,7 +210,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(changes['drawing']){
+    if (changes['drawing']) {
       this.translateX = this.drawing.translateX;
       this.translateY = this.drawing.translateY;
       this.rerender = true;
@@ -271,7 +307,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const y = event.clientY;
 
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Object({
+      this.currentPath = new Path({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -293,7 +329,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const x = event.clientX;
       const y = event.clientY;
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Object({
+      this.currentPath = new Path({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -363,7 +399,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const y = Math.round(event.touches[0].clientY);
 
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Object({
+      this.currentPath = new Path({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -395,7 +431,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
       this.currentPathPoints.push([x, y]);
-      this.currentPath = new Object({
+      this.currentPath = new Path({
         points: this.currentPathPoints,
         translateX: -this.translateX,
         translateY: -this.translateY,
@@ -506,14 +542,4 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     this.origin.nativeElement.style.transform = `matrix(${this.scale}, 0, 0, ${this.scale}, ${this.translateX}, ${this.translateY})`;
   }
 
-  private savePathsToLocalStorage() {
-    const serializedPaths = this.drawing.objects.map((path) => path.toJSON());
-    const json = JSON.stringify(serializedPaths);
-
-    localStorage.setItem('paths', json);
-  }
-
-  private clearLocalStorage() {
-    localStorage.removeItem('paths');
-  }
 }

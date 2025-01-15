@@ -5,6 +5,7 @@ import { Drawing } from './models/drawing.model';
 import { CommonModule } from '@angular/common';
 import { InfiniteSvgCanvasComponent } from './components/infinite-svg-canvas.component';
 import { LayoutModule } from '@angular/cdk/layout';
+import { Text } from './classes/text.class';
 
 @Component({
   selector: 'app-root',
@@ -35,9 +36,46 @@ export class AppComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    const textObject = this.drawing.objects[0];
+    textObject.width = viewportWidth * 0.8; // 80% of the viewport width
+    textObject.height = viewportHeight * 0.2; // 20% of the viewport height
+
+    textObject.translateX = (viewportWidth - textObject.width) / 2;
+    textObject.translateY = (viewportHeight - textObject.height) / 2;
+    
+    const text = new Text({
+      value: 'Sign here ____________.',
+      scale: 0.0001,
+      translateX: 0,
+      translateY: 0,
+      width: 200,
+      height: 200,
+     });
+
+    this.drawing = {
+      ...this.drawing,
+      objects: [
+        
+      ]
+    }
   }
 
   ngOnDestroy(): void {
     this.isDestroyed$.next(true);
+  }
+
+  private centerTextObject(): void {
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    const textObject = this.drawing.objects[0];
+    textObject.width = viewportWidth * 0.8; // 80% of the viewport width
+    textObject.height = viewportHeight * 0.2; // 20% of the viewport height
+
+    textObject.translateX = (viewportWidth - textObject.width) / 2;
+    textObject.translateY = (viewportHeight - textObject.height) / 2;
   }
 }

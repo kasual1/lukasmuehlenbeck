@@ -1,67 +1,30 @@
 import { getStroke } from 'perfect-freehand';
 import { MathHelper } from '../helpers/math.helper';
+import { ObjectBase } from './object-base.class';
 
-export interface PathOptions {
-  points: number[][];
-  translateX?: number;
-  translateY?: number;
-  scale?: number;
-  stroke?: string;
-  strokeWidth?: number;
-  fill?: string;
-}
-
-export interface BoundingBox {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-export class Object {
-  id: string = '';
+export class Path extends ObjectBase {
   points: number[][];
   d: string;
   stroke: string;
   strokeWidth: number;
   fill: string;
-  x: number = 0;
-  y: number = 0;
-  translateX: number;
-  translateY: number;
-  height: number = 0;
-  width: number = 0;
-  scale: number = 1;
-  topLeft: number[] = [0, 0];
-  visible: boolean = true;
   showAsImage: boolean = false;
-  zIndex: number = 1;
-  options: PathOptions | undefined;
 
-  get boundingBox(): BoundingBox {
-    return {
-      x: this.translateX,
-      y: this.translateY,
-      width: this.width / this.scale,
-      height: this.height / this.scale,
-    };
-  }
-
-  get transformationMatrix(): string {
-    const scale = 1 / this.scale;
-    const translateX = this.translateX;
-    const translateY = this.translateY;
-
-    return `matrix(${scale}, 0, 0, ${scale}, ${translateX}, ${translateY})`;
-  }
-
-  constructor(options: PathOptions) {
-    this.options = options;
-    this.id = this.generateId();
+  constructor(options: {
+    points: number[][];
+    translateX?: number;
+    translateY?: number;
+    scale?: number;
+    stroke?: string;
+    strokeWidth?: number;
+    fill?: string;
+  }) {
+    super({
+      translateX: options.translateX,
+      translateY: options.translateY,
+      scale: options.scale,
+    });
     this.points = options.points ?? [];
-    this.translateX = options.translateX ?? 0;
-    this.translateY = options.translateY ?? 0;
-    this.scale = options.scale ?? 1;
     this.stroke = options.stroke ?? 'black';
     this.strokeWidth = options.strokeWidth ?? 8;
     this.fill = options.fill ?? 'black';
@@ -71,26 +34,6 @@ export class Object {
     this.initializeDimensions();
     this.setPosition();
     this.updateTranslation();
-  }
-
-  toJSON(): string {
-    return JSON.stringify(this.options);
-  }
-
-  static fromJSON(json: string): Object {
-    return new Object(JSON.parse(json));
-  }
-
-  isInViewport(viewport: BoundingBox, scale: number): boolean {
-    return (
-      this.doesBoundingBoxIntersectViewport(viewport) &&
-      this.isLargeEnoughAtScale(scale) &&
-      this.isNotTooLargeAtScale(scale)
-    );
-  }
-
-  private generateId(): string {
-    return Math.random().toString(36).substr(2, 9);
   }
 
   private initializeDimensions(): void {
@@ -180,30 +123,5 @@ export class Object {
     }
 
     return result;
-  }
-
-  private doesBoundingBoxIntersectViewport(viewport: {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-  }): boolean {
-    return (
-      this.boundingBox.x <= viewport.x + viewport.width &&
-      this.boundingBox.x + this.boundingBox.width >= viewport.x &&
-      this.boundingBox.y <= viewport.y + viewport.height &&
-      this.boundingBox.y + this.boundingBox.height >= viewport.y
-    );
-  }
-
-  private isLargeEnoughAtScale(scale: number): boolean {
-    return (
-      (this.width / this.scale) * scale > 0.5 &&
-      (this.height / this.scale) * scale > 0.5
-    );
-  }
-
-  private isNotTooLargeAtScale(scale: number): boolean {
-		return  (scale / this.scale) < 150;
   }
 }
