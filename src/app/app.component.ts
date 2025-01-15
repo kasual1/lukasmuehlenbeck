@@ -33,7 +33,7 @@ export class AppComponent implements OnDestroy {
       scale: 0.0001,
       translateX: 0,
       translateY: 0,
-      width: 200,
+      width: 300,
       height: 30,
      })
     ],

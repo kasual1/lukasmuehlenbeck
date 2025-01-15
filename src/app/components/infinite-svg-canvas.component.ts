@@ -78,6 +78,7 @@ import { Text } from '../classes/text.class';
           <div
             class="text"
             [id]="text.id"
+            [style.fontSize]="'1.5rem'"
             [style.height]="text.height + 'px'"
             [style.width]="text.width + 'px'"
             [style.display]="'flex'"
@@ -92,8 +93,8 @@ import { Text } from '../classes/text.class';
             [style.transform]="text | transformationMatrix"
           >
           {{text.value}}
-          <svg width="100px" height="1" style="margin-bottom: -12px;">
-            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:1" />
+          <svg width="150px" height="1" style="margin-bottom: -1rem;">
+            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:0.5rem" />
           </svg>
           </div>
         }
