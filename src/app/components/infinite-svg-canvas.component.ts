@@ -43,7 +43,7 @@ import { Text } from '../classes/text.class';
 
     <div class="origin" #origin>
       @for(object of drawing.objects; track object.id){
-        
+
         @if(object | instanceof: PathClass){
 
           @let path = object | as: PathClass;
@@ -61,7 +61,7 @@ import { Text } from '../classes/text.class';
             [style.transform]="path | transformationMatrix"
             [attr.viewBox]="path  | viewbox"
           >
-            
+
             <path
               [attr.d]="path.d"
               [attr.fill]="path.fill"
@@ -87,17 +87,18 @@ import { Text } from '../classes/text.class';
             [style.top.px]="0"
             [style.position]="'absolute'"
             [style.color]="'black'"
+            [style.backgroundColor]="'white'"
             [style.cursor]="'default'"
             [style.transform]="text | transformationMatrix"
           >
           {{text.value}}
-          <svg width="100px" height="1" style="margin-bottom: -10px;"> 
-            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:1" /> 
+          <svg width="100px" height="1" style="margin-bottom: -12px;">
+            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:1" />
           </svg>
           </div>
         }
-      } 
-      
+      }
+
       @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -231,12 +232,12 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       this.rerender = true;
 
       this.drawing.objects.forEach(object => {
-        
+
         if(object instanceof Text){
           object.centerInViewport();
           this.rerender = true;
         }
-        
+
       });
     }
   }
