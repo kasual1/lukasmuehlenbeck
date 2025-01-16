@@ -137,7 +137,7 @@ import { ObjectBase } from '../classes/object-base.class';
   }
 
   .origin{
-    transition: 0.05s;
+    transition: 10ms;
     position: relative;
     top: 0;
     left: 0;

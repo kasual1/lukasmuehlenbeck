@@ -46,13 +46,14 @@ export class AppComponent implements OnDestroy {
     translateY: 0,
   };
 
-  constructor() {}
+  constructor() {
+    screen.orientation.addEventListener('change', this.onOrientationChange.bind(this));
+  }
 
   ngOnDestroy(): void {
     this.isDestroyed$.next(true);
   }
 
-  @HostListener('window:orientationchange', ['$event'])
   onOrientationChange(_event: Event): void {
     setTimeout(() => {
       this.drawing = {...this.drawing};
