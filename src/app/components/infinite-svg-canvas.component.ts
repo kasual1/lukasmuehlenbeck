@@ -22,6 +22,7 @@ import { Path } from '../classes/path.class';
 import { InstanceofPipe } from '../pipes/instanceof.pipe';
 import { AsPipe } from '../pipes/as.pipe';
 import { Text } from '../classes/text.class';
+import { ObjectBase } from '../classes/object-base.class';
 
 @Component({
   selector: 'app-infinite-svg-canvas',
@@ -234,14 +235,28 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
       this.drawing.objects.forEach(object => {
 
-        if(object instanceof Text){
-          object.centerInViewport();
-          this.rerender = true;
+        if (object instanceof Text) {
+          this.centerViewportAroundObject(object);
         }
 
       });
     }
   }
+
+  centerViewportAroundObject(object: ObjectBase) {
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    const objectCenterX = object.translateX + (object.width / 2);
+    const objectCenterY = object.translateY + (object.height / 2);
+
+    this.translateX = (viewportWidth / 2) - objectCenterX + object.width / 2;
+    this.translateY = (viewportHeight / 2) - objectCenterY + object.height / 2;
+
+    this.rerender = true;
+    this.updateTransform();
+  }
+
 
   ngOnInit(): void {
     this.ngZone.runOutsideAngular(() => {

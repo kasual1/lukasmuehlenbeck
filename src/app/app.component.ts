@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { Drawing } from './models/drawing.model';
@@ -17,9 +17,14 @@ import { Text } from './classes/text.class';
     LayoutModule,
   ],
   template: `
-      <app-infinite-svg-canvas [drawing]="drawing" [style.display]="'block'" [style.height]="'100%'" [style.width]="'100%'"></app-infinite-svg-canvas>
-      `,
-  styles: ``
+    <app-infinite-svg-canvas
+      [drawing]="drawing"
+      [style.display]="'block'"
+      [style.height]="'100%'"
+      [style.width]="'100%'"
+    ></app-infinite-svg-canvas>
+  `,
+  styles: ``,
 })
 export class AppComponent implements OnDestroy {
   isDestroyed$ = new Subject<boolean>();
@@ -28,23 +33,29 @@ export class AppComponent implements OnDestroy {
     id: 'unsigned',
     releaseDate: new Date('2024-11-01T11:01:30.725Z'),
     objects: [
-     new Text({
-      value: 'Sign here',
-      scale: 0.0001,
-      translateX: 0,
-      translateY: 0,
-      width: 300,
-      height: 30,
-     })
+      new Text({
+        value: 'Sign here',
+        scale: 0.0001,
+        translateX: 0,
+        translateY: 0,
+        width: 300,
+        height: 30,
+      }),
     ],
     translateX: 0,
     translateY: 0,
-  }
+  };
 
-  constructor(
-  ) { }
+  constructor() {}
 
   ngOnDestroy(): void {
     this.isDestroyed$.next(true);
+  }
+
+  @HostListener('window:orientationchange', ['$event'])
+  onOrientationChange(_event: Event): void {
+    setTimeout(() => {
+      this.drawing = {...this.drawing};
+    }, 50);
   }
 }
