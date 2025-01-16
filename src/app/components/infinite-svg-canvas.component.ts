@@ -137,7 +137,7 @@ import { ObjectBase } from '../classes/object-base.class';
   }
 
   .origin{
-    transition: 0.1s;
+    transition: 0.05s;
     position: relative;
     top: 0;
     left: 0;
@@ -266,7 +266,6 @@ export class InfiniteSvgCanvasComponent
     this.translateY = viewportHeight / 2 - objectCenterY + object.height / 2;
 
     this.rerender = true;
-    this.updateTransform();
   }
 
   ngOnInit(): void {
