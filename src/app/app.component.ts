@@ -50,7 +50,7 @@ export class AppComponent implements OnDestroy, AfterViewInit {
     fromEvent(window, 'resize')
       .pipe(
         takeUntil(this.isDestroyed$),
-        debounceTime(200),
+        debounceTime(50),
       )
       .subscribe(() => this.onWindowResize());
   }
@@ -62,7 +62,6 @@ export class AppComponent implements OnDestroy, AfterViewInit {
   onWindowResize(): void {
     setTimeout(() => {
       this.drawing = {...this.drawing};
-      console.log('Window resized');
-    }, 150);
+    }, 100);
   }
 }
