@@ -1,6 +1,6 @@
-import { Component, HostListener, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Subject } from 'rxjs';
+import { fromEvent, Subject, takeUntil } from 'rxjs';
 import { Drawing } from './models/drawing.model';
 import { CommonModule } from '@angular/common';
 import { InfiniteSvgCanvasComponent } from './components/infinite-svg-canvas.component';
@@ -26,7 +26,7 @@ import { Text } from './classes/text.class';
   `,
   styles: ``,
 })
-export class AppComponent implements OnDestroy {
+export class AppComponent implements OnDestroy, AfterViewInit {
   isDestroyed$ = new Subject<boolean>();
 
   drawing: Drawing = {
@@ -46,12 +46,17 @@ export class AppComponent implements OnDestroy {
     translateY: 0,
   };
 
+  ngAfterViewInit(): void {
+    fromEvent(window, 'resize')
+      .pipe(takeUntil(this.isDestroyed$))
+      .subscribe(() => this.onWindowResize());
+  }
+
   ngOnDestroy(): void {
     this.isDestroyed$.next(true);
   }
 
-  @HostListener('window:resize', ['$event'])
-  onWindowResize(_event: Event): void {
+  onWindowResize(): void {
     setTimeout(() => {
       this.drawing = {...this.drawing};
     }, 100);
