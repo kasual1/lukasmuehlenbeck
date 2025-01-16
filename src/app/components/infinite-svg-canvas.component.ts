@@ -137,7 +137,7 @@ import { ObjectBase } from '../classes/object-base.class';
   }
 
   .origin{
-    transition: 10ms;
+    transition: transform 10ms;
     position: relative;
     top: 0;
     left: 0;
@@ -162,7 +162,39 @@ import { ObjectBase } from '../classes/object-base.class';
     transform-origin: center;
     overflow: visible;
     opacity: 0; /* Start with opacity 0 */
-    animation: fadeIn 0.25s ease-in forwards; /* Apply fade-in animation */
+    animation: fadeIn 0.25s ease-in forwards;
+    -webkit-animation: fadeIn 0.25s ease-in forwards;
+    -moz-animation: fadeIn 0.25s ease-in forwards;
+    -o-animation: fadeIn 0.25s ease-in forwards;
+    animation: fadeIn 0.25s ease-in forwards;
+  }
+
+    /* Keyframe animation for fade-in effect with vendor prefixes */
+  @-webkit-keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @-moz-keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @-o-keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes fadeIn {

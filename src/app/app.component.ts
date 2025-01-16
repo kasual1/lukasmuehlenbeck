@@ -54,6 +54,6 @@ export class AppComponent implements OnDestroy {
   onWindowResize(_event: Event): void {
     setTimeout(() => {
       this.drawing = {...this.drawing};
-    }, 50);
+    }, 100);
   }
 }
