@@ -27,10 +27,15 @@ import { ObjectBase } from '../classes/object-base.class';
 @Component({
   selector: 'app-infinite-svg-canvas',
   standalone: true,
-  imports: [CommonModule, TransformationMatrixPipe, ViewboxPipe, InstanceofPipe, AsPipe],
+  imports: [
+    CommonModule,
+    TransformationMatrixPipe,
+    ViewboxPipe,
+    InstanceofPipe,
+    AsPipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-
     @if(isDebugPanelVisible){
     <div class="debug-panel">
       <div>translateX: {{ translateX }}</div>
@@ -43,65 +48,60 @@ import { ObjectBase } from '../classes/object-base.class';
     }
 
     <div class="origin" #origin>
-      @for(object of drawing.objects; track object.id){
+      @for(object of drawing.objects; track object.id){ @if(object | instanceof:
+      PathClass){ @let path = object | as: PathClass;
 
-        @if(object | instanceof: PathClass){
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="path"
+        [id]="path.id"
+        [style.height]="path.height"
+        [style.width]="path.width"
+        [style.display]="path.visible ? 'block' : 'none'"
+        [style.left.px]="0"
+        [style.top.px]="0"
+        [style.position]="'absolute'"
+        [style.transform]="path | transformationMatrix"
+        [attr.viewBox]="path | viewbox"
+      >
+        <path
+          [attr.d]="path.d"
+          [attr.fill]="path.fill"
+          [attr.stroke]="path.stroke"
+        />
+      </svg>
 
-          @let path = object | as: PathClass;
+      } @if(object | instanceof: TextClass){ @let text = object | as: TextClass;
 
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="path"
-            [id]="path.id"
-            [style.height]="path.height"
-            [style.width]="path.width"
-            [style.display]="path.visible ? 'block' : 'none'"
-            [style.left.px]="0"
-            [style.top.px]="0"
-            [style.position]="'absolute'"
-            [style.transform]="path | transformationMatrix"
-            [attr.viewBox]="path  | viewbox"
-          >
-
-            <path
-              [attr.d]="path.d"
-              [attr.fill]="path.fill"
-              [attr.stroke]="path.stroke"
-            />
-          </svg>
-
-        }
-
-        @if(object | instanceof: TextClass){
-
-          @let text = object | as: TextClass;
-
-          <div
-            class="text"
-            [id]="text.id"
-            [style.fontSize]="'1.5rem'"
-            [style.height]="text.height + 'px'"
-            [style.width]="text.width + 'px'"
-            [style.display]="'flex'"
-            [style.justifyContent]="'center'"
-            [style.alignItems]="'center'"
-            [style.left.px]="0"
-            [style.top.px]="0"
-            [style.position]="'absolute'"
-            [style.color]="'black'"
-            [style.backgroundColor]="'white'"
-            [style.cursor]="'default'"
-            [style.transform]="text | transformationMatrix"
-          >
-          {{text.value}}
-          <svg width="150px" height="1" style="margin-bottom: -1rem;">
-            <line x1="5" y1="0" x2="100%" y2="0" style="stroke:black;stroke-width:0.5rem" />
-          </svg>
-          </div>
-        }
-      }
-
-      @if(currentPath){
+      <div
+        class="text"
+        [id]="text.id"
+        [style.fontSize]="'1.5rem'"
+        [style.height]="text.height + 'px'"
+        [style.width]="text.width + 'px'"
+        [style.display]="'flex'"
+        [style.justifyContent]="'center'"
+        [style.alignItems]="'center'"
+        [style.left.px]="0"
+        [style.top.px]="0"
+        [style.position]="'absolute'"
+        [style.color]="'black'"
+        [style.backgroundColor]="'white'"
+        [style.cursor]="'default'"
+        [style.transform]="text | transformationMatrix"
+      >
+        {{ text.value }}
+        <svg width="150px" height="1" style="margin-bottom: -1rem;">
+          <line
+            x1="5"
+            y1="0"
+            x2="100%"
+            y2="0"
+            style="stroke:black;stroke-width:0.5rem"
+          />
+        </svg>
+      </div>
+      } } @if(currentPath){
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="path"
@@ -137,6 +137,7 @@ import { ObjectBase } from '../classes/object-base.class';
   }
 
   .origin{
+    transition: 0.1s;
     position: relative;
     top: 0;
     left: 0;
@@ -160,10 +161,23 @@ import { ObjectBase } from '../classes/object-base.class';
     -moz-transform-origin: center;
     transform-origin: center;
     overflow: visible;
+    opacity: 0; /* Start with opacity 0 */
+    animation: fadeIn 0.25s ease-in forwards; /* Apply fade-in animation */
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   `,
 })
-export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewInit {
+export class InfiniteSvgCanvasComponent
+  implements OnInit, OnChanges, AfterViewInit
+{
   @ViewChild('origin')
   origin!: ElementRef;
 
@@ -225,7 +239,7 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     private host: ElementRef,
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef
-  ) { }
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['drawing']) {
@@ -233,12 +247,10 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       this.translateY = this.drawing.translateY;
       this.rerender = true;
 
-      this.drawing.objects.forEach(object => {
-
+      this.drawing.objects.forEach((object) => {
         if (object instanceof Text) {
           this.centerViewportAroundObject(object);
         }
-
       });
     }
   }
@@ -247,16 +259,15 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
-    const objectCenterX = object.translateX + (object.width / 2);
-    const objectCenterY = object.translateY + (object.height / 2);
+    const objectCenterX = object.translateX + object.width / 2;
+    const objectCenterY = object.translateY + object.height / 2;
 
-    this.translateX = (viewportWidth / 2) - objectCenterX + object.width / 2;
-    this.translateY = (viewportHeight / 2) - objectCenterY + object.height / 2;
+    this.translateX = viewportWidth / 2 - objectCenterX + object.width / 2;
+    this.translateY = viewportHeight / 2 - objectCenterY + object.height / 2;
 
     this.rerender = true;
     this.updateTransform();
   }
-
 
   ngOnInit(): void {
     this.ngZone.runOutsideAngular(() => {
@@ -334,7 +345,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     event.preventDefault();
   }
 
-
   onMouseDown(event: MouseEvent) {
     if (event.button === 2) {
       this.isDragging = true;
@@ -396,7 +406,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
       this.currentPath = undefined;
       this.currentPathPoints = [];
 
-
       this.rerender = true;
       this.drawingChange.emit(this.drawing);
     }
@@ -435,7 +444,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     this.currentTouchEventLength = event.touches.length;
 
     if (this.currentTouchEventLength === 1) {
-
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
 
@@ -449,26 +457,23 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     }
 
     if (this.currentTouchEventLength === 2) {
-
       this.currentPathPoints = [];
       this.currentPath = undefined;
 
       this.initialTouchDistance = Math.sqrt(
         Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
       );
 
       this.startX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
       this.startY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
     }
-
   }
 
   onTouchMove(event: TouchEvent) {
     event.preventDefault();
 
     if (this.currentTouchEventLength === 1) {
-
       const x = Math.round(event.touches[0].clientX);
       const y = Math.round(event.touches[0].clientY);
       this.currentPathPoints.push([x, y]);
@@ -482,10 +487,9 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
     }
 
     if (this.currentTouchEventLength === 2) {
-
       const currentTouchDistance = Math.sqrt(
         Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-        Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
+          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
       );
 
       const midpointX =
@@ -513,7 +517,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
       this.startX = midpointX;
       this.startY = midpointY;
-
 
       this.rerender = true;
     }
@@ -557,7 +560,6 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
   }
 
   private updateObjectsInViewport() {
-
     const padding = 25;
 
     this.drawing.objects.forEach((path) => {
@@ -582,5 +584,4 @@ export class InfiniteSvgCanvasComponent implements OnInit, OnChanges, AfterViewI
 
     this.origin.nativeElement.style.transform = `matrix(${this.scale}, 0, 0, ${this.scale}, ${this.translateX}, ${this.translateY})`;
   }
-
 }
