@@ -1,4 +1,9 @@
-import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  HostListener,
+  OnDestroy,
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { debounceTime, fromEvent, Subject, takeUntil } from 'rxjs';
 import { Drawing } from './models/drawing.model';
@@ -48,10 +53,7 @@ export class AppComponent implements OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     fromEvent(window, 'resize')
-      .pipe(
-        takeUntil(this.isDestroyed$),
-        debounceTime(200),
-      )
+      .pipe(takeUntil(this.isDestroyed$))
       .subscribe(() => this.onWindowResize());
   }
 
@@ -61,7 +63,7 @@ export class AppComponent implements OnDestroy, AfterViewInit {
 
   onWindowResize(): void {
     setTimeout(() => {
-      this.drawing = {...this.drawing};
-    }, 100);
+      this.drawing = { ...this.drawing };
+    }, 150);
   }
 }
