@@ -6,11 +6,18 @@ const readline = require("readline");
 const SUPPORTED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".tiff", ".bmp", ".webp", ".avif"];
 const SIZE = 400;
 
-const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+const question = (rl, q) => new Promise((resolve) => rl.question(q, resolve));
 
-rl.question("Enter folder path: ", async (folderPath) => {
+(async () => {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const folderPath = (await question(rl, "Enter folder path: ")).trim().replace(/^["']|["']$/g, "");
+  const filePrefix = (await question(rl, "Enter filename prefix: ")).trim();
   rl.close();
-  folderPath = folderPath.trim().replace(/^["']|["']$/g, "");
+
+  if (!filePrefix) {
+    console.error("Filename prefix cannot be empty.");
+    process.exit(1);
+  }
 
   if (!fs.existsSync(folderPath)) {
     console.error(`Folder not found: ${folderPath}`);
@@ -29,9 +36,10 @@ rl.question("Enter folder path: ", async (folderPath) => {
 
   console.log(`Processing ${files.length} image(s)...\n`);
 
-  for (const file of files) {
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
     const inputPath = path.join(folderPath, file);
-    const outputName = path.parse(file).name + ".webp";
+    const outputName = `${filePrefix}_${i + 1}.webp`;
     const tempPath = path.join(folderPath, outputName + ".tmp");
     const outputPath = path.join(folderPath, outputName);
 
@@ -52,4 +60,4 @@ rl.question("Enter folder path: ", async (folderPath) => {
   }
 
   console.log("\nDone.");
-});
+})();

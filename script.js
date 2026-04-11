@@ -12,11 +12,11 @@ let isScrolling = false;
 let scrollTimer = null;
 
 // 1. Generate Content
-for (let i = 1; i <= 800; i++) {
+for (let i = 1; i <= 89; i++) {
     const div = document.createElement('div');
     div.className = 'image-item';
     div.innerHTML = `
-        <div class="image-wrapper"><img data-src="https://picsum.photos/id/${i}/400/400" alt="Photo ${i}" loading="lazy"></div>
+        <div class="image-wrapper"><img data-src="https://assets.lukasmuehlenbeck.com/wasserhahn_${i}.webp" alt="Photo ${i}" loading="lazy"></div>
     `;
     menuItemsContainer.appendChild(div);
 }
