@@ -23,8 +23,27 @@ body {
     padding-bottom: 10rem;
 }
 
+.shop-top-actions {
+    margin-bottom: 1.5rem;
+}
+
+.back-button {
+    color: #6b7280;
+    text-decoration: underline;
+}
+
+.back-button:hover {
+    color: #1f2937;
+}
+
 header {
     margin-bottom: 3rem;
+}
+
+.site-title-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
 }
 
 header h1 {
@@ -49,6 +68,17 @@ header p {
     gap: 2rem;
 }
 
+.product-card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+#loading {
+    grid-column: 1 / -1;
+    color: #999;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 640px) {
     .product-grid {
         grid-template-columns: 1fr;
@@ -69,7 +99,7 @@ header p {
 }
 
 .product-image {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     width: 100%;
     background: #f0f0f0;
     overflow: hidden;
@@ -80,12 +110,18 @@ header p {
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.4s ease, transform 0.2s ease;
+    transform: scale(1);
     display: block;
+    cursor: pointer;
 }
 
 .product-image img.loaded {
     opacity: 1;
+}
+
+.product-card:hover .product-image img.loaded {
+    transform: scale(1.1);
 }
 
 .product-image.placeholder {
@@ -109,6 +145,12 @@ header p {
     font-weight: 700;
     color: #111827;
     margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .product-description {
@@ -120,7 +162,7 @@ header p {
 .product-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     margin-top: 0.25rem;
 }
 
@@ -128,24 +170,6 @@ header p {
     font-size: 0.95rem;
     font-weight: 700;
     color: #111827;
-}
-
-.product-order-btn {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--bg-white);
-    background-color: var(--mcd-red);
-    border: none;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    transition: opacity 0.2s;
-}
-
-.product-order-btn:hover {
-    opacity: 0.75;
 }
 
 footer {

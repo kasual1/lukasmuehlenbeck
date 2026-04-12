@@ -1,56 +1,3 @@
-// Placeholder product data.
-// Each object maps to a Stripe Product: id → product.id, price → price amount in cents.
-const products = [
-  {
-    id: "postcard_wasserhahn_01",
-    name: "Wasserhahn No. 7",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200, // cents
-    currency: "EUR",
-    imageUrl: null,
-  },
-  {
-    id: "postcard_wasserhahn_02",
-    name: "Wasserhahn No. 23",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200,
-    currency: "EUR",
-    imageUrl: null,
-  },
-  {
-    id: "postcard_wasserhahn_03",
-    name: "Wasserhahn No. 41",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200,
-    currency: "EUR",
-    imageUrl: null,
-  },
-  {
-    id: "postcard_wasserhahn_04",
-    name: "Wasserhahn No. 58",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200,
-    currency: "EUR",
-    imageUrl: null,
-  },
-  {
-    id: "postcard_wasserhahn_05",
-    name: "Wasserhahn No. 72",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200,
-    currency: "EUR",
-    imageUrl: null,
-  },
-  {
-    id: "postcard_wasserhahn_06",
-    name: "Wasserhahn No. 89",
-    description: "Postcard, 10 × 15 cm",
-    price: 1200,
-    currency: "EUR",
-    imageUrl: null,
-  },
-];
-
 function formatPrice(amount, currency) {
   return new Intl.NumberFormat("de-DE", {
     style: "currency",
@@ -59,7 +6,11 @@ function formatPrice(amount, currency) {
 }
 
 function createProductCard(product) {
-  const card = document.createElement("div");
+  const link = document.createElement("a");
+  link.className = "product-card-link";
+  link.href = `/shop/product.html?id=${encodeURIComponent(product.id)}`;
+
+  const card = document.createElement("article");
   card.className = "product-card";
 
   const imageContainer = document.createElement("div");
@@ -96,36 +47,43 @@ function createProductCard(product) {
 
   const price = document.createElement("span");
   price.className = "product-price";
-  price.textContent = formatPrice(product.price, product.currency);
-
-  const button = document.createElement("button");
-  button.className = "product-order-btn";
-  button.textContent = "Order";
-  button.dataset.productId = product.id;
-  // TODO: wire up to Stripe Checkout
-  button.addEventListener("click", () => {
-    console.log("Order clicked for:", product.id);
-  });
+  price.textContent = formatPrice(product.amount, product.currency);
 
   footer.appendChild(price);
-  footer.appendChild(button);
 
   card.appendChild(imageContainer);
   card.appendChild(info);
   card.appendChild(footer);
 
-  return card;
+  link.appendChild(card);
+
+  return link;
 }
 
-function renderProducts() {
+async function renderProducts() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
 
-  const fragment = document.createDocumentFragment();
-  products.forEach((product) => {
-    fragment.appendChild(createProductCard(product));
-  });
-  grid.appendChild(fragment);
+  const loading = document.createElement("p");
+  loading.id = "loading";
+  loading.textContent = "Loading...";
+  grid.appendChild(loading);
+
+  try {
+    const response = await fetch("/api/products");
+    if (!response.ok) throw new Error("Failed to load products");
+
+    const products = await response.json();
+    grid.removeChild(loading);
+
+    const fragment = document.createDocumentFragment();
+    products.forEach((product) => {
+      fragment.appendChild(createProductCard(product));
+    });
+    grid.appendChild(fragment);
+  } catch {
+    loading.textContent = "Could not load products. Please try again later.";
+  }
 }
 
 renderProducts();
