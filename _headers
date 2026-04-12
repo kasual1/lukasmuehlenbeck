@@ -6,3 +6,12 @@
 
 /index.html
   Cache-Control: no-cache
+
+/shop/index.html
+  Cache-Control: no-cache
+
+/shop/styles.css
+  Cache-Control: no-cache
+
+/shop/script.js
+  Cache-Control: no-cache
