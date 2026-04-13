@@ -39,6 +39,9 @@ export async function onRequestGet(context) {
     }));
 
   return new Response(JSON.stringify(products), {
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+    },
   });
 }

@@ -1,2 +1,7 @@
-# Local Wrangler dev secrets
+# Wrangler
 .dev.vars
+.wrangler
+wrangler.toml
+wrangler.jsonc
+node_modules
+

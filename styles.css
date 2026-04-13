@@ -93,12 +93,10 @@ body {
     padding-bottom: 10rem;
 }
 
-/* Header (replaces Tailwind: mb-12) */
 header {
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 }
 
-/* Headings (replaces Tailwind: text-5xl font-black text-gray-900 tracking-tight) */
 header h1 {
     font-size: 2rem;
     line-height: 1;
@@ -108,19 +106,16 @@ header h1 {
     margin: 0;
 }
 
-/* Second heading margin (replaces Tailwind: mb-2) */
 header h1.mb-2 {
     margin-bottom: 0.5rem;
 }
 
-/* Subtitle (replaces Tailwind: text-xl text-gray-500) */
 header p {
-    font-size: 1.25rem;
+    font-size: 1rem;
     line-height: 1.75rem;
     color: #6b7280;
 }
 
-/* Image Grid Styles */
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

@@ -60,30 +60,53 @@ function createProductCard(product) {
   return link;
 }
 
+function renderGrid(grid, products) {
+  grid.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  products.forEach((product) => {
+    fragment.appendChild(createProductCard(product));
+  });
+  grid.appendChild(fragment);
+}
+
 async function renderProducts() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
 
-  const loading = document.createElement("p");
-  loading.id = "loading";
-  loading.textContent = "Loading...";
-  grid.appendChild(loading);
+  const cached = sessionStorage.getItem("shop-products");
+  if (cached) {
+    try {
+      renderGrid(grid, JSON.parse(cached));
+    } catch { /* fall through to fetch */ }
+  }
+
+  if (!cached) {
+    const loading = document.createElement("p");
+    loading.id = "loading";
+    loading.textContent = "Loading...";
+    grid.appendChild(loading);
+  }
 
   try {
     const response = await fetch("/api/products");
     if (!response.ok) throw new Error("Failed to load products");
 
     const products = await response.json();
-    grid.removeChild(loading);
-
-    const fragment = document.createDocumentFragment();
-    products.forEach((product) => {
-      fragment.appendChild(createProductCard(product));
-    });
-    grid.appendChild(fragment);
+    sessionStorage.setItem("shop-products", JSON.stringify(products));
+    renderGrid(grid, products);
   } catch {
-    loading.textContent = "Could not load products. Please try again later.";
+    if (!cached) {
+      grid.innerHTML = "";
+      const error = document.createElement("p");
+      error.id = "loading";
+      error.textContent = "Could not load products. Please try again later.";
+      grid.appendChild(error);
+    }
   }
 }
 
 renderProducts();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/shop/sw.js");
+}

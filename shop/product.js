@@ -87,6 +87,17 @@ function createDetail(product) {
   return wrapper;
 }
 
+function renderDetailFromProducts(root, products, productId) {
+  const product = products.find((item) => item.id === productId);
+  if (!product) {
+    renderError(root, "Product not found.");
+    return false;
+  }
+  root.innerHTML = "";
+  root.appendChild(createDetail(product));
+  return true;
+}
+
 async function renderProductDetail() {
   const root = document.getElementById("productDetail");
   if (!root) return;
@@ -97,23 +108,30 @@ async function renderProductDetail() {
     return;
   }
 
+  const cached = sessionStorage.getItem("shop-products");
+  let renderedFromCache = false;
+  if (cached) {
+    try {
+      renderedFromCache = renderDetailFromProducts(root, JSON.parse(cached), productId);
+    } catch { /* fall through to fetch */ }
+  }
+
   try {
     const response = await fetch("/api/products");
     if (!response.ok) throw new Error("Failed to load products");
 
     const products = await response.json();
-    const product = products.find((item) => item.id === productId);
-
-    if (!product) {
-      renderError(root, "Product not found.");
-      return;
-    }
-
-    root.innerHTML = "";
-    root.appendChild(createDetail(product));
+    sessionStorage.setItem("shop-products", JSON.stringify(products));
+    renderDetailFromProducts(root, products, productId);
   } catch {
-    renderError(root, "Could not load product details. Please try again later.");
+    if (!renderedFromCache) {
+      renderError(root, "Could not load product details. Please try again later.");
+    }
   }
 }
 
 renderProductDetail();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/shop/sw.js");
+}
