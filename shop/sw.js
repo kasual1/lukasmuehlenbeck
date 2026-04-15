@@ -1,5 +1,5 @@
-const CACHE_NAME = "shop-images-v1";
-const API_CACHE_NAME = "shop-api-v1";
+const CACHE_NAME = "shop-images-v2";
+const API_CACHE_NAME = "shop-api-v2";
 const API_MAX_AGE = 20 * 60 * 1000; // 20 minutes
 
 self.addEventListener("install", () => self.skipWaiting());

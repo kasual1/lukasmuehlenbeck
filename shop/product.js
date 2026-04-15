@@ -18,25 +18,11 @@ function renderError(root, message) {
   root.appendChild(error);
 }
 
-async function handleOrder(priceId, button) {
+function handleOrder(productId, button) {
   button.disabled = true;
   button.textContent = "...";
 
-  try {
-    const response = await fetch("/api/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ priceId }),
-    });
-
-    if (!response.ok) throw new Error("Checkout failed");
-
-    const { url } = await response.json();
-    window.location.href = url;
-  } catch {
-    button.disabled = false;
-    button.textContent = "Buy";
-  }
+  window.location.href = `/shop/checkout.html?id=${encodeURIComponent(productId)}`;
 }
 
 function createDetail(product) {
@@ -74,7 +60,7 @@ function createDetail(product) {
   const buyButton = document.createElement("button");
   buyButton.className = "product-detail-buy";
   buyButton.textContent = "Jetzt kaufen";
-  buyButton.addEventListener("click", () => handleOrder(product.priceId, buyButton));
+  buyButton.addEventListener("click", () => handleOrder(product.id, buyButton));
 
   content.appendChild(title);
   content.appendChild(price);
