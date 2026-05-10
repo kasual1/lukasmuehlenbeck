@@ -172,6 +172,9 @@ function applyDOMSwapToDetail(index) {
     detail.className = 'detail-view';
     detail.id = 'detailView';
 
+    const backWrapper = document.createElement('div');
+    backWrapper.className = 'detail-back-wrapper';
+
     const back = document.createElement('a');
     back.className = 'detail-back';
     back.href = '#';
@@ -180,6 +183,8 @@ function applyDOMSwapToDetail(index) {
         e.preventDefault();
         closeDetail();
     });
+    
+    backWrapper.appendChild(back);
 
     const detailImg = document.createElement('img');
     detailImg.className = 'detail-image';
@@ -215,7 +220,7 @@ function applyDOMSwapToDetail(index) {
     container.appendChild(info);
     container.appendChild(buyLink);
 
-    detail.appendChild(back);
+    detail.appendChild(backWrapper);
     detail.appendChild(container);
     document.body.appendChild(detail);
 
