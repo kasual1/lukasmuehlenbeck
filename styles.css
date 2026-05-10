@@ -193,8 +193,8 @@ footer a:hover {
 
 .detail-back-wrapper {
     position: absolute;
-    top: 2rem;
-    left: 2rem;
+    top: max(2rem, env(safe-area-inset-top) + 1rem);
+    left: max(2rem, env(safe-area-inset-left) + 1rem);
     z-index: 1;
 }
 
