@@ -8,6 +8,13 @@
     box-sizing: border-box;
 }
 
+a,
+img,
+button {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+}
+
 body {
     background-color: var(--bg-white);
     font-family: 'Courier New', Courier, monospace;

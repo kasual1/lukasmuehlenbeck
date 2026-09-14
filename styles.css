@@ -9,6 +9,12 @@ body {
     font-family: 'Courier New', Courier, monospace;
 }
 
+a,
+img {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+}
+
 .content-wrapper {
     max-width: 56rem;
     margin-left: auto;
