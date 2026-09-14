@@ -7,83 +7,8 @@
 body {
     background-color: var(--bg-white);
     font-family: 'Courier New', Courier, monospace;
-    overflow: hidden; /* Prevent body scroll */
 }
 
-/* Container for the scrollable area */
-.scroll-container {
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    overflow-y: scroll;
-    scrollbar-width: none; /* Hide standard scrollbar for Firefox */
-    -ms-overflow-style: none; /* Hide standard scrollbar for IE/Edge */
-    scroll-behavior: smooth;
-}
-
-/* Hide standard scrollbar for Chrome/Safari */
-.scroll-container::-webkit-scrollbar {
-    display: none;
-}
-
-/* Custom Scrollbar Track */
-.custom-scrollbar-track {
-    position: fixed;
-    top: 20px;
-    right: 12px;
-    bottom: 20px;
-    width: 8px; /* Slightly wider base for better hit-box */
-    background: rgba(0,0,0,0.03);
-    border-radius: 30px;
-    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), background 0.3s;
-    z-index: 100;
-}
-
-/* Custom Scrollbar Thumb (The Handle) */
-.custom-scrollbar-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    background-color: #1a1a1a;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), background-color 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    touch-action: none;
-}
-
-/* The Grab Icon */
-.thumb-icon {
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.2s, transform 0.3s;
-    pointer-events: none;
-    color: white;
-}
-
-/* State-based expansion logic.
-   We use a single class on the container to drive the visual state.
-*/
-.scroll-container.scrollbar-active + .custom-scrollbar-track {
-    width: 56px;
-    background: rgba(0,0,0,0.08);
-}
-
-.scroll-container.scrollbar-active + .custom-scrollbar-track .custom-scrollbar-thumb {
-    background-color: var(--mcd-red);
-}
-
-.scroll-container.scrollbar-active + .custom-scrollbar-track .thumb-icon {
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* Content wrapper (replaces Tailwind: max-w-4xl mx-auto p-8 pt-16 pb-40) */
 .content-wrapper {
     max-width: 56rem;
     margin-left: auto;
@@ -116,44 +41,38 @@ header p {
     color: #6b7280;
 }
 
-.menu-grid {
+.landing-page {
+    margin: 0;
+}
+
+.landing-content {
+    box-sizing: border-box;
+    min-height: 100svh;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 2rem;
+    padding: 2rem;
 }
 
-
-.image-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.image-item {
-    cursor: pointer;
-}
-
-.image-wrapper {
-    width: 100%;
-    overflow: hidden;
-    background: #f0f0f0;
-    aspect-ratio: 400 / 301;
-}
-
-.image-wrapper img {
-    width: 100%;
-    height: auto;
+.artwork-link {
+    align-self: center;
+    justify-self: center;
     display: block;
-    opacity: 0;
-    transition: transform 0.3s ease, opacity 0.4s ease;
+    line-height: 0;
 }
 
-.image-wrapper img.loaded {
-    opacity: 1;
+.featured-artwork {
+    display: block;
+    max-width: min(56rem, 100%);
+    max-height: calc(100svh - 14rem);
+    object-fit: contain;
+}
+
+.featured-artwork--small {
+    max-height: 50svh;
 }
 
 footer {
-    margin-top: 90px;
     text-align: center;
 }
 
@@ -176,95 +95,4 @@ footer a:visited {
 
 footer a:hover {
     color: #1f2937;
-}
-
-/* ── Detail View ── */
-
-.detail-view {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: var(--bg-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.detail-back-wrapper {
-    position: absolute;
-    top: max(2rem, env(safe-area-inset-top) + 1rem);
-    left: max(2rem, env(safe-area-inset-left) + 1rem);
-    z-index: 1;
-}
-
-.detail-back {
-    color: #6b7280;
-    text-decoration: underline;
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.detail-back:hover {
-    color: #1f2937;
-}
-
-.detail-container {
-    display: flex;
-    flex-direction: column;
-    max-width: calc(100% - 4rem);
-    max-height: calc(100vh - 4rem);
-}
-
-.detail-view .detail-image {
-    max-width: 100%;
-    max-height: calc(100vh - 10rem);
-    object-fit: contain;
-    view-transition-name: artwork-hero;
-}
-
-.detail-info {
-    margin-top: 0.75rem;
-}
-
-.detail-buy {
-    display: none;
-    margin-top: 1.25rem;
-    color: #6b7280;
-    text-decoration: underline;
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.detail-buy:hover {
-    color: #1f2937;
-}
-
-.detail-info-row {
-    display: flex;
-    justify-content: space-between;
-    color: #6b7280;
-    font-size: 0.85rem;
-    line-height: 1.6;
-}
-
-/* Hide grid & scrollbar in detail mode */
-.scroll-container.detail-active,
-.detail-active + .custom-scrollbar-track {
-    display: none;
-}
-
-/* ── View Transition ── */
-
-::view-transition-old(artwork-hero),
-::view-transition-new(artwork-hero) {
-    overflow: clip;
-    height: 100%;
-    object-fit: contain;
-}
-
-::view-transition-group(artwork-hero) {
-    animation-duration: 0.35s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }

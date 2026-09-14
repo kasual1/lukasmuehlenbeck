@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/made_in_cologne_2026",
+      "destination": "/pages/made_in_cologne_2026.html"
+    },
+    {
+      "source": "/kreuz_auf_banane",
+      "destination": "/pages/kreuz_auf_banane.html"
+    }
+  ]
+}
