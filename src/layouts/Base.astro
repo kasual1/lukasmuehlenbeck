@@ -8,9 +8,14 @@ interface Props {
   lang?: "de" | "en";
   noindex?: boolean;
   bodyClass?: string;
+  /**
+   * Present the page like an exhibit: no zooming (pinch, trackpad, double-tap), no context menu
+   * (right-click, long-press) and no dragging the image out. Keyboard and browser-menu zoom still work.
+   */
+  presentation?: boolean;
 }
 
-const { title, description, path, lang = "en", noindex = false, bodyClass } = Astro.props;
+const { title, description, path, lang = "en", noindex = false, bodyClass, presentation = false } = Astro.props;
 const canonical = new URL(path, Astro.site);
 ---
 
@@ -18,7 +23,26 @@ const canonical = new URL(path, Astro.site);
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content={
+        presentation
+          ? "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+          : "width=device-width, initial-scale=1"
+      }
+    />
+    {
+      presentation && (
+        // Trackpad pinch arrives as Ctrl + wheel (Chrome, Edge, Firefox) or as gesture events (Safari).
+        // contextmenu covers right-click, the menu key and long-press on Android.
+        <script is:inline>
+          addEventListener("wheel", (e) => e.ctrlKey && e.preventDefault(), { passive: false });
+          for (const type of ["gesturestart", "gesturechange", "gestureend", "contextmenu", "dragstart"]) {
+            addEventListener(type, (e) => e.preventDefault());
+          }
+        </script>
+      )
+    }
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Lukas Mühlenbeck" />
@@ -52,7 +76,7 @@ const canonical = new URL(path, Astro.site);
       )
     }
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass, presentation && "presentation"]}>
     <slot />
   </body>
 </html>
