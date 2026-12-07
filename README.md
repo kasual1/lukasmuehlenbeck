@@ -45,9 +45,9 @@ npm run preview  # serve dist/ locally
 
    ```md
    ---
-   title: Made in Cologne, 2026
+   title: Koelner Stange
    date: 2026-09-14     # newest artwork is the home page
-   image: ./made_in_cologne_2026_1.webp
+   image: ./koelner_stange_1.webp
    size: small          # optional, for smaller works
    draft: true          # optional, hides the artwork
    ---
