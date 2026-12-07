@@ -1,0 +1,95 @@
+:root {
+  --text: #111827;
+  --muted: #6b7280;
+  --muted-hover: #1f2937;
+  --bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", Courier, monospace;
+}
+
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Artwork pages */
+
+.artwork-layout {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.artwork-link {
+  align-self: center;
+  justify-self: center;
+  display: block;
+  line-height: 0;
+}
+
+.artwork {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(56rem, 100%);
+  max-height: calc(100svh - 14rem);
+}
+
+.artwork--small {
+  max-height: 50svh;
+}
+
+footer {
+  text-align: center;
+}
+
+footer a {
+  color: var(--muted);
+}
+
+footer a:hover {
+  color: var(--muted-hover);
+}
+
+/* Text pages */
+
+.text-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 6rem 2rem 10rem;
+}
+
+.text-page .back {
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.text-page h1 {
+  margin: 0 0 2rem;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.text-page ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Cross-fade between pages (supported browsers only; others just load the page) */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
