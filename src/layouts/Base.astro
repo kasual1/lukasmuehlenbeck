@@ -35,6 +35,22 @@ const canonical = new URL(path, Astro.site);
     <link rel="shortcut icon" href="/assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {
+      import.meta.env.PROD ? (
+        <script is:inline>
+          if ("serviceWorker" in navigator) {
+            addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+          }
+        </script>
+      ) : (
+        // Dev and preview share localhost:4321: remove a worker left by `npm run preview`
+        // so it doesn't serve saved pages while developing.
+        <script is:inline>
+          navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+          window.caches?.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+        </script>
+      )
+    }
   </head>
   <body class={bodyClass}>
     <slot />

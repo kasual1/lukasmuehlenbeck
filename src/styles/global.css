@@ -85,3 +85,11 @@ footer a:hover {
   flex-direction: column;
   gap: 1rem;
 }
+
+/* Cross-fade between pages (supported browsers only; others just load the page) */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

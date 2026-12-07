@@ -12,6 +12,11 @@ const { artwork, next } = Astro.props;
 const { title, image, alt, size } = artwork.data;
 const widths = [480, 800, 1200, 1600].filter((w) => w < image.width).concat(image.width);
 const ogImage = await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" });
+
+// A click always leads to the next artwork, so the browser can load it before the click.
+// Chromium prerenders the whole page (image included); other browsers fetch the HTML.
+const nextUrl = `/${next.id}`;
+const speculationRules = JSON.stringify({ prerender: [{ urls: [nextUrl] }] });
 ---
 
 <Base
@@ -20,11 +25,15 @@ const ogImage = await getImage({ src: image, width: Math.min(1200, image.width),
   path={`/${artwork.id}`}
   bodyClass="artwork-page"
 >
-  <meta slot="head" property="og:image" content={new URL(ogImage.src, Astro.site)} />
+  <Fragment slot="head">
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+    <link rel="prefetch" href={nextUrl} />
+    <script is:inline type="speculationrules" set:html={speculationRules} />
+  </Fragment>
   <main class="artwork-layout">
     <a
       class="artwork-link"
-      href={`/${next.id}`}
+      href={nextUrl}
       aria-label={next.id === artwork.id ? title : `Next artwork: ${next.data.title}`}
     >
       <Picture
