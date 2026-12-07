@@ -1,0 +1,10 @@
+---
+// The home page shows the newest artwork directly (no redirect hop).
+// Its canonical URL points at the artwork's own page.
+import ArtworkPage from "../components/ArtworkPage.astro";
+import { getArtworks, nextOf } from "../lib/artworks";
+
+const artworks = await getArtworks();
+---
+
+<ArtworkPage artwork={artworks[0]} next={nextOf(artworks, 0)} />

@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from "astro";
+import ArtworkPage from "../components/ArtworkPage.astro";
+import { getArtworks, nextOf } from "../lib/artworks";
+
+export const getStaticPaths = (async () => {
+  const artworks = await getArtworks();
+  return artworks.map((artwork, i) => ({
+    params: { slug: artwork.id },
+    props: { artwork, next: nextOf(artworks, i) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { artwork, next } = Astro.props;
+---
+
+<ArtworkPage artwork={artwork} next={next} />

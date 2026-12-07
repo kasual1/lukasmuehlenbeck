@@ -1,7 +1,12 @@
-# Wrangler
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Cloudflare / Wrangler
 .dev.vars
-.wrangler
+.wrangler/
 wrangler.toml
 wrangler.jsonc
-node_modules
-

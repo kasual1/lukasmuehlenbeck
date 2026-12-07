@@ -1,0 +1,47 @@
+---
+import { getImage, Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import type { Artwork } from "../lib/artworks";
+
+interface Props {
+  artwork: Artwork;
+  next: Artwork;
+}
+
+const { artwork, next } = Astro.props;
+const { title, image, alt, size } = artwork.data;
+const widths = [480, 800, 1200, 1600].filter((w) => w < image.width).concat(image.width);
+const ogImage = await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" });
+---
+
+<Base
+  title={title}
+  description={`${title} by Lukas Mühlenbeck`}
+  path={`/${artwork.id}`}
+  bodyClass="artwork-page"
+>
+  <meta slot="head" property="og:image" content={new URL(ogImage.src, Astro.site)} />
+  <main class="artwork-layout">
+    <a
+      class="artwork-link"
+      href={`/${next.id}`}
+      aria-label={next.id === artwork.id ? title : `Next artwork: ${next.data.title}`}
+    >
+      <Picture
+        src={image}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        widths={widths}
+        sizes="(min-width: 60rem) 56rem, 100vw"
+        alt={alt ?? title}
+        class:list={["artwork", size === "small" && "artwork--small"]}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </a>
+
+    <footer>
+      <a href="/about">Über mich</a>
+    </footer>
+  </main>
+</Base>
