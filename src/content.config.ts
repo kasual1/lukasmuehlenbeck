@@ -18,6 +18,8 @@ const artworks = defineCollection({
       image: image(),
       alt: z.string().optional(),
       size: z.enum(["large", "small"]).default("large"),
+      // On phones, show the image this much larger (e.g. 1.2 = 20%), cutting off its outer edges.
+      mobileZoom: z.number().min(1).optional(),
       draft: z.boolean().default(false),
     }),
 });

@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { artwork, next } = Astro.props;
-const { title, image, alt, size } = artwork.data;
+const { title, image, alt, size, mobileZoom } = artwork.data;
 const widths = [480, 800, 1200, 1600].filter((w) => w < image.width).concat(image.width);
 const ogImage = await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" });
 
@@ -35,6 +35,7 @@ const speculationRules = JSON.stringify({ prerender: [{ urls: [nextUrl] }] });
     <a
       class="artwork-link"
       href={nextUrl}
+      style={mobileZoom ? `--mobile-zoom: ${mobileZoom}` : undefined}
       aria-label={next.id === artwork.id ? title : `Next artwork: ${next.data.title}`}
     >
       <Picture
