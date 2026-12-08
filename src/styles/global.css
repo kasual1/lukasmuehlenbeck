@@ -47,6 +47,17 @@ a {
   max-height: 50svh;
 }
 
+/* Phones: an artwork with mobileZoom is shown larger, its outer edges cut off */
+@media (max-width: 40rem) {
+  .artwork-link {
+    overflow: hidden;
+  }
+
+  .artwork {
+    transform: scale(var(--mobile-zoom, 1));
+  }
+}
+
 footer {
   text-align: center;
 }
