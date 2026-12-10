@@ -3,10 +3,12 @@
 //
 // - On install, saves every page and every image they use (the whole site works offline).
 // - Pages and other files: answered from the cache at once, refreshed in the background.
+// - The home page: redirected to the newest artwork at once, as the server does (dist/_redirects).
 // - /_astro/* files have content hashes in their names, so the cached copy is final.
 
 const CACHE = "site-__VERSION__";
 const PRECACHE_URLS = __PRECACHE_URLS__;
+const HOME = __HOME__;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -31,7 +33,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith("/_astro/")) {
+  if (url.pathname === "/") {
+    event.respondWith(Response.redirect(HOME, 302));
+  } else if (url.pathname.startsWith("/_astro/")) {
     event.respondWith(cacheFirst(request));
   } else {
     event.respondWith(staleWhileRevalidate(event));
@@ -70,9 +74,9 @@ async function staleWhileRevalidate(event) {
   try {
     return await refresh;
   } catch (error) {
-    // Offline and never saved: fall back to the home page for page loads.
+    // Offline and never saved: fall back to the newest artwork for page loads.
     if (request.mode === "navigate") {
-      const home = await cache.match("/");
+      const home = await cache.match(HOME);
       if (home) return home;
     }
     throw error;

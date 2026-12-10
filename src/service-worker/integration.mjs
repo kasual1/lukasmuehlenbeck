@@ -1,6 +1,8 @@
 // Writes dist/sw.js after each build, with the list of files to save for offline use.
 // The list is every built page plus every local file those pages link to
 // (stylesheets, icons, the manifest and all image sizes in srcset).
+// The home page is a redirect (see dist/_redirects), so it is not saved; the worker answers it
+// with a redirect to the newest artwork itself.
 
 import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
@@ -32,9 +34,13 @@ export default function serviceWorker() {
       "astro:build:done": async ({ dir, logger }) => {
         const outDir = fileURLToPath(dir);
         const htmlFiles = (await readdir(outDir, { recursive: true })).filter(
-          // Skip the Google ownership file, it is not part of the site.
-          (file) => file.endsWith(".html") && !path.basename(file).startsWith("google"),
+          // Skip the Google ownership file, it is not part of the site, and the home page, a redirect.
+          (file) => file.endsWith(".html") && !path.basename(file).startsWith("google") && pageUrl(file) !== "/",
         );
+
+        const redirects = await readFile(path.join(outDir, "_redirects"), "utf8");
+        const home = redirects.match(/^\/\s+(\S+)\s+302\s*$/m)?.[1];
+        if (!home) throw new Error("dist/_redirects has no 302 rule for the home page");
 
         const urls = new Set();
         for (const file of htmlFiles) {
@@ -53,11 +59,13 @@ export default function serviceWorker() {
           const file = pages.has(url) ? htmlFiles.find((f) => pageUrl(f) === url) : url.slice(1);
           hash.update(url).update(await readFile(path.join(outDir, file)));
         }
+        hash.update(home);
         const version = hash.digest("hex").slice(0, 12);
 
         const template = await readFile(TEMPLATE, "utf8");
         const sw = template
           .replace("__VERSION__", version)
+          .replace("__HOME__", JSON.stringify(home))
           .replace("__PRECACHE_URLS__", JSON.stringify(precache, null, 2));
         await writeFile(path.join(outDir, "sw.js"), sw);
         logger.info(`sw.js written: ${precache.length} files, version ${version}`);
