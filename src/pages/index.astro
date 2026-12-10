@@ -1,10 +1,20 @@
 ---
-// The home page shows the newest artwork directly (no redirect hop).
-// Its canonical URL points at the artwork's own page.
-import ArtworkPage from "../components/ArtworkPage.astro";
-import { getArtworks, nextOf } from "../lib/artworks";
+// The home page sends visitors to the newest artwork, so the address always matches what is shown.
+// On Cloudflare the 302 rule in _redirects (src/pages/[file].ts) answers before this page is
+// served; this page is the fallback, and what `npm run dev` and `npm run preview` show.
+import { getArtworks } from "../lib/artworks";
 
-const artworks = await getArtworks();
+const [newest] = await getArtworks();
+const target = `/${newest.id}`;
 ---
 
-<ArtworkPage artwork={artworks[0]} next={nextOf(artworks, 0)} />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lukas Mühlenbeck</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body></body>
+</html>

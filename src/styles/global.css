@@ -107,9 +107,11 @@ footer a:hover {
 
 /* Presentation pages (artworks): only scrolling, no pinch or double-tap zoom
    (Safari on iPhone/iPad ignores user-scalable=no), no long-press menu or
-   link preview on iOS, no text selection and no dragging the image */
+   link preview on iOS, no text selection, no dragging the image and no
+   pull-to-refresh (set on <html>, the element the page scrolls in) */
 
 .presentation {
+  overscroll-behavior-y: none;
   touch-action: pan-x pan-y;
   -webkit-touch-callout: none;
   -webkit-user-select: none;

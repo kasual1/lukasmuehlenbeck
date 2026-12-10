@@ -10,7 +10,8 @@ interface Props {
   bodyClass?: string;
   /**
    * Present the page like an exhibit: no zooming (pinch, trackpad, double-tap), no context menu
-   * (right-click, long-press) and no dragging the image out. Keyboard and browser-menu zoom still work.
+   * (right-click, long-press), no dragging the image out and no pull-to-refresh. Keyboard and
+   * browser-menu zoom still work.
    */
   presentation?: boolean;
 }
@@ -20,7 +21,7 @@ const canonical = new URL(path, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class:list={[presentation && "presentation"]}>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -76,7 +77,7 @@ const canonical = new URL(path, Astro.site);
       )
     }
   </head>
-  <body class:list={[bodyClass, presentation && "presentation"]}>
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>
