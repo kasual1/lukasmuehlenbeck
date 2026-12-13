@@ -2,6 +2,7 @@
 import { getImage, Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import type { Artwork } from "../lib/artworks";
+import { artist, ARTIST_ID } from "../lib/artist";
 
 interface Props {
   artwork: Artwork;
@@ -9,9 +10,31 @@ interface Props {
 }
 
 const { artwork, next } = Astro.props;
-const { title, image, alt, size, mobileZoom } = artwork.data;
+const { title, date, image, alt, size, mobileZoom, medium, widthCm, heightCm, description } = artwork.data;
 const widths = [480, 800, 1200, 1600].filter((w) => w < image.width).concat(image.width);
 const ogImage = await getImage({ src: image, width: Math.min(1200, image.width), format: "jpeg" });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+const url = new URL(`/${artwork.id}`, Astro.site).href;
+const year = date.getFullYear();
+const imageAlt = alt ?? `${title} – Kunstwerk von ${artist.name}`;
+
+// The artwork's own `description`; without one, e.g. "t14 (2026), Acryl auf Leinwand, 80 × 100 cm".
+const details = [medium, widthCm && heightCm && `${widthCm} × ${heightCm} cm`].filter(Boolean).join(", ");
+const pageDescription = description ?? `${title} (${year})${details ? `, ${details}` : ""}`;
+
+const artworkJsonLd = {
+  "@type": "VisualArtwork",
+  "@id": `${url}#artwork`,
+  name: title,
+  url,
+  image: ogImageUrl,
+  dateCreated: date.toISOString().slice(0, 10),
+  creator: { "@id": ARTIST_ID },
+  ...(description ? { description } : {}),
+  ...(medium ? { artMedium: medium } : {}),
+  ...(widthCm ? { width: { "@type": "Distance", name: `${widthCm} cm` } } : {}),
+  ...(heightCm ? { height: { "@type": "Distance", name: `${heightCm} cm` } } : {}),
+};
 
 // A click always leads to the next artwork, so the browser can load it before the click.
 // Chromium prerenders the whole page (image included); other browsers fetch the HTML.
@@ -20,14 +43,16 @@ const speculationRules = JSON.stringify({ prerender: [{ urls: [nextUrl] }] });
 ---
 
 <Base
-  title={title}
-  description={`${title} by Lukas Mühlenbeck`}
+  title={`${artist.name} - ${title}`}
+  description={pageDescription}
   path={`/${artwork.id}`}
   bodyClass="artwork-page"
   presentation
+  jsonLd={[artworkJsonLd]}
 >
   <Fragment slot="head">
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
     <link rel="prefetch" href={nextUrl} />
     <script is:inline type="speculationrules" set:html={speculationRules} />
   </Fragment>
@@ -36,7 +61,7 @@ const speculationRules = JSON.stringify({ prerender: [{ urls: [nextUrl] }] });
       class="artwork-link"
       href={nextUrl}
       style={mobileZoom ? `--mobile-zoom: ${mobileZoom}` : undefined}
-      aria-label={next.id === artwork.id ? title : `Next artwork: ${next.data.title}`}
+      aria-label={next.id === artwork.id ? title : `Nächstes Werk: ${next.data.title}`}
     >
       <Picture
         src={image}
@@ -44,7 +69,7 @@ const speculationRules = JSON.stringify({ prerender: [{ urls: [nextUrl] }] });
         fallbackFormat="webp"
         widths={widths}
         sizes="(min-width: 60rem) 56rem, 100vw"
-        alt={alt ?? title}
+        alt={imageAlt}
         class:list={["artwork", size === "small" && "artwork--small"]}
         loading="eager"
         fetchpriority="high"

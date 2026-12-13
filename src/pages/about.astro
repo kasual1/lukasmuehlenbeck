@@ -1,13 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
+import { artist, ARTIST_ID, SITE_URL } from "../lib/artist";
+
+const aboutJsonLd = {
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/about`,
+  inLanguage: "de",
+  mainEntity: { "@id": ARTIST_ID },
+};
 ---
 
 <Base
   title="Über mich – Lukas Mühlenbeck"
-  description="Über Lukas Mühlenbeck – Programmierer und Künstler aus Köln"
+  description={`${artist.name} - ${artist.jobTitle} aus ${artist.city}`}
   path="/about"
-  lang="de"
-  noindex
+  jsonLd={[aboutJsonLd]}
 >
   <main class="text-page">
     <a class="back" href="/">Zurück</a>
