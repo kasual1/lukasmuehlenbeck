@@ -9,11 +9,6 @@ export const artist = {
   name: "Lukas Mühlenbeck",
   jobTitle: "Künstler",
   city: "Köln",
-  /**
-   * Profiles of the artist on other sites: Instagram, Saatchi Art, Artsy, a gallery page,
-   * Wikidata. Use the full address, e.g. "https://www.instagram.com/<name>/".
-   * These tell Google that those profiles and this site are the same person.
-   */
   sameAs: [] as string[],
 };
 
