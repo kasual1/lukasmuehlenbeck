@@ -63,8 +63,9 @@ Clicking an artwork leads to the next older one, wrapping around to the newest.
 
 ## Search engines
 
-- Page titles read `Lukas Mühlenbeck - <Werk>`; the description is built from the title, year,
-  medium and size unless `description` is set.
+- Page titles read `Lukas Mühlenbeck - <Werk>`; the description (shown under the title in
+  search results and in link previews) is `Lukas Mühlenbeck – Künstler aus Köln.` unless the
+  artwork sets its own `description`.
 - Every page carries schema.org structured data: the artist (`Person`, from `src/lib/artist.ts`)
   and, on artwork pages, the work (`VisualArtwork`). Add profiles on other sites (Instagram,
   galleries, Wikidata) to `sameAs` in `src/lib/artist.ts`.
