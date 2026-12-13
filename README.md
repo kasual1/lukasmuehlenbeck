@@ -55,7 +55,7 @@ npm run preview  # serve dist/ locally
    medium: Acryl auf Leinwand
    widthCm: 80
    heightCm: 100
-   description: Ein, zwei Sätze zum Werk.  # replaces the generated page description
+   description: Ein, zwei Sätze zum Werk.  # shown in search results and link previews
    ---
    ```
 
@@ -64,9 +64,8 @@ Clicking an artwork leads to the next older one, wrapping around to the newest.
 ## Search engines
 
 - Page titles read `Lukas Mühlenbeck - <Werk>`; the description (shown under the title in
-  search results and in link previews) differs per artwork: `<Werk> (<Jahr>), <medium>, <size> –
-  Lukas Mühlenbeck, Künstler aus Köln.` (medium and size only when set), unless the artwork
-  sets its own `description`. The about page's is `Lukas Mühlenbeck - Künstler aus Köln`.
+  search results and in link previews) is the artwork's own `description`; without one it is
+  `<Werk> (<Jahr>), <medium>, <size>` (medium and size only when set). The about page's is `Lukas Mühlenbeck - Künstler aus Köln`.
 - Every page carries schema.org structured data: the artist (`Person`, from `src/lib/artist.ts`)
   and, on artwork pages, the work (`VisualArtwork`). Add profiles on other sites (Instagram,
   galleries, Wikidata) to `sameAs` in `src/lib/artist.ts`.
