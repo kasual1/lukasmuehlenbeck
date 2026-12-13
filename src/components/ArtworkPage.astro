@@ -18,8 +18,12 @@ const url = new URL(`/${artwork.id}`, Astro.site).href;
 const year = date.getFullYear();
 const imageAlt = alt ?? `${title} – Kunstwerk von ${artist.name}`;
 
-// "Lukas Mühlenbeck – Künstler aus Köln.", unless the artwork has its own description.
-const pageDescription = description ?? `${artist.name} – ${artist.jobTitle} aus ${artist.city}.`;
+// Each page its own, e.g. "t14 (2026), Acryl auf Leinwand, 80 × 100 cm – Lukas Mühlenbeck, Künstler aus Köln."
+// An artwork's own `description` replaces it.
+const details = [medium, widthCm && heightCm && `${widthCm} × ${heightCm} cm`].filter(Boolean).join(", ");
+const pageDescription =
+  description ??
+  `${title} (${year})${details ? `, ${details}` : ""} – ${artist.name}, ${artist.jobTitle} aus ${artist.city}.`;
 
 const artworkJsonLd = {
   "@type": "VisualArtwork",
