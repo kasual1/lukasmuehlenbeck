@@ -91,6 +91,10 @@ footer a:hover {
   letter-spacing: -0.025em;
 }
 
+.text-page p {
+  margin: 0 0 2rem;
+}
+
 .text-page ul {
   display: flex;
   flex-direction: column;

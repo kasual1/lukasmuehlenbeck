@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { artist, personJsonLd } from "../lib/artist";
 
 interface Props {
   title: string;
@@ -14,10 +15,16 @@ interface Props {
    * browser-menu zoom still work.
    */
   presentation?: boolean;
+  /** Extra schema.org entries for this page (the artist is always included). */
+  jsonLd?: object[];
 }
 
-const { title, description, path, lang = "en", noindex = false, bodyClass, presentation = false } = Astro.props;
+const { title, description, path, lang = "de", noindex = false, bodyClass, presentation = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(path, Astro.site);
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [personJsonLd(), ...jsonLd],
+});
 ---
 
 <!doctype html>
@@ -46,13 +53,17 @@ const canonical = new URL(path, Astro.site);
     }
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Lukas Mühlenbeck" />
+    <meta name="author" content={artist.name} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
 
     <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={artist.name} />
+    <meta property="og:locale" content="de_DE" />
+    <script is:inline type="application/ld+json" set:html={structuredData} />
     <slot name="head" />
 
     <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
