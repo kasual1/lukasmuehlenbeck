@@ -4,15 +4,12 @@
 
 export const SITE_URL = "https://lukasmuehlenbeck.com";
 export const ARTIST_ID = `${SITE_URL}/#artist`;
-const GITHUB_URL = "https://github.com/kasual1";
 
 export const artist = {
   name: "Lukas Mühlenbeck",
   jobTitle: "Künstler",
   city: "Köln",
-  github: GITHUB_URL,
-  // Profiles elsewhere that belong to the artist.
-  sameAs: [GITHUB_URL],
+  sameAs: [] as string[],
 };
 
 /** schema.org Person, the artist. */
