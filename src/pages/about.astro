@@ -16,14 +16,20 @@ const aboutJsonLd = {
   path="/about"
   jsonLd={[aboutJsonLd]}
 >
-  <main class="text-page">
-    <a class="back" href="/">Zurück</a>
-    <h1>Über mich</h1>
-    <ul>
-      <li>Seit 2023 Entdeckung der Kunst</li>
-      <li>Seit 2019 professioneller Software-Entwickler</li>
-      <li>2019 Master of Science Wirtschaftsinformatik an der Uni Köln</li>
-      <li>1993 Geboren in Moers</li>
-    </ul>
-  </main>
+  <div class="text-layout">
+    <main class="text-page">
+      <a class="back" href="/">Zurück</a>
+      <h1>Über mich</h1>
+      <ul>
+        <li>Seit 2023 Entdeckung der Kunst</li>
+        <li>Seit 2019 professioneller Software-Entwickler</li>
+        <li>2019 Master of Science Wirtschaftsinformatik an der Uni Köln</li>
+        <li>1993 Geboren in Moers</li>
+      </ul>
+    </main>
+
+    <footer>
+      <a href={artist.github} rel="me">GitHub</a>
+    </footer>
+  </div>
 </Base>
